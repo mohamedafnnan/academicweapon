@@ -1,0 +1,146 @@
+/* The chassis keeps the same control positions when the experiment changes. */
+body.lab main{--red:#ac311b;--cabinet:#e9e6de;--gauge:#162226;--orange:#ffc477}
+body.lab main .document{max-width:1300px;padding-block:clamp(27px,4vh,54px) 62px}
+.labTitle,.labTabs,.labTabs a,.rotors{display:flex;align-items:center}
+.labTitle{justify-content:space-between;gap:22px;margin-bottom:26px}
+body.lab .labTitle h1{font:640 clamp(44px,4vw,62px)/1.1 var(--face);letter-spacing:-.028em}
+.labTabs{gap:clamp(18px,3.3vw,64px)}
+.labTabs a{font-size:16px;gap:9px;min-height:42px;text-decoration:none;color:#40524f;font-weight:490;position:relative}
+.labTabs a span{font:12px var(--face);color:#69665e}
+.labTabs a:is(:hover,[aria-selected=true]),.labTabs a[aria-selected=true] span{color:var(--red)}
+.labTabs a[aria-selected=true]:after{content:"";position:absolute;inset:auto 0 0;border-bottom:2px solid}
+body.lab main .bench{padding:19px 0 0;border-top:1px solid #c1bdb3;scroll-margin-top:300px}
+body.lab main .bench:before{display:none}
+body.lab main .bench h2{display:inline;font:600 20px/1.45 var(--face);letter-spacing:-.028em;margin:0 1em 0 0;translate:none}
+body.lab main .bench>p{display:inline;color:#484842;font-size:18px;line-height:1.45}
+body.lab main .bench details{border:0;padding:0;margin-top:24px}
+body.lab main .bench details p{font-size:16px}
+body.lab main .bench summary{width:fit-content}
+body.lab main .bench>.textlink{margin-top:15px}
+.lab .bench .rig{--edge:clamp(19px,2.15vw,36px);--stud:radial-gradient(circle,#7a776e 0 1px,#aaa69c 1px 2px,#bab8b0 2px 3px,#87857f 3px 3.6px,#fff9 4px 5px,transparent 5.5px);display:grid;grid-template-columns:minmax(0,1.89fr) minmax(310px,1fr);align-items:center;gap:var(--edge);padding:var(--edge);position:relative;margin:21px 0 0;border-radius:9px;border:1px solid #bcb9b0;box-shadow:inset 0 2px 0 #ffffffb0,inset 0 -2px 0 #c1beb4,0 3px 1px #29251223,0 12px 19px -15px #29251233;background:var(--stud) left 7px top 7px/12px 12px,var(--stud) right 7px top 7px/12px 12px,var(--stud) left 7px bottom 7px/12px 12px,var(--stud) right 7px bottom 7px/12px 12px,var(--cabinet);background-repeat:no-repeat}
+body.lab main .bench :is(.scope,.viewport){background:var(--gauge);border-radius:5px;border:2px solid #302f2d;box-shadow:inset 0 2px 6px #0006,0 1px 1px white;overflow:hidden}
+body.lab .bench .scope{padding:clamp(14px,1.8vw,27px);background:radial-gradient(ellipse at center,#1a3033,#121e21)}
+.lab .bench .scope canvas{margin:14px 0;background-image:linear-gradient(#a1d3d21e 1px,transparent 1px),linear-gradient(90deg,#a1d3d21e 1px,transparent 1px),linear-gradient(transparent 49.7%,#afdfdd38 49.8%,#afdfdd38 50.2%,transparent 50.3%);border:1px solid #8ce3df25;background-size:6.25% 12.5%,6.25% 12.5%,100% 100%}
+.lab .osc{position:relative}
+.lab #sweep{position:absolute;inset:0 auto 0 0;width:1px;background:#fff9;animation:sweep 2s linear forwards}
+@keyframes sweep{to{left:100%}}
+.lab .bench #wave{height:auto;aspect-ratio:2.86}
+.lab .bench #spectrum{height:clamp(44px,7vh,74px);margin-top:5px;gap:6px}
+.lab .bench #spectrum i{background:#688288}
+.lab .bench #spectrum .audible{background:var(--orange)}
+.lab .bench .readings{font:14px/1.3 var(--face);letter-spacing:0;color:#d5e3df}
+.lab .bench .readings span:last-child{color:var(--orange)}
+.lab #split{min-height:30px;color:#afe6e9;font:510 15px/1.25 var(--face);letter-spacing:0;text-decoration:underline;text-underline-offset:.25em}
+.lab #split:hover{color:#fff}
+.lab .aLine,.lab .bLine{display:inline-block;width:12px;height:2px;vertical-align:middle;background:#ff934a;margin-right:5px}
+.lab .bLine{background:#6edffb}
+.lab .bench .console{display:flex;flex-direction:column;gap:clamp(17px,1.55vw,28px);margin:0;min-width:0;padding:10px clamp(5px,1vw,19px) 4px;color:#201f1b}
+.lab .bench :is(.presets,.row){display:flex;justify-content:space-between;align-items:center;gap:9px}
+body.lab main .bench .presets button{flex:1;min-width:0;font:510 15px/1.3 var(--face);min-height:45px;background:#f5f8f7;color:#292821;border:1px solid #a49f92;border-radius:4px;padding:10px 0;box-shadow:0 2px #afa99e,0 4px 5px #25231a15,inset 0 1px #fff;transition:transform .14s,background .14s}
+body.lab main .bench .presets button:hover{background:#fff}
+body.lab main .bench .presets button[aria-pressed=true]{color:white;background:#373732;border-color:#24241f;box-shadow:inset 0 2px 3px #0005;transform:translateY(2px)}
+.lab .presets svg{display:block;width:34px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round;margin:0 auto 5px}
+.lab .bench .rotors{justify-content:space-around;gap:8px;padding:20px 0;border-block:1px solid #c6c3b9}
+.lab .dial{flex:1;display:grid;justify-items:center;gap:6px;min-width:0}
+.lab .dial label{font-size:14px;line-height:1.35;letter-spacing:0;text-align:center}
+.lab .dial output{color:var(--red);font:550 16px/1 var(--face)}
+.calibration{position:relative;display:grid;place-items:center;width:min(95%,clamp(108px,9.6vw,144px));aspect-ratio:1;isolation:isolate;user-select:none;}
+.calibration:before,.calibration:after{content:"";position:absolute;inset:0;border-radius:100%;pointer-events:none;z-index:-1;background:repeating-conic-gradient(from 224deg,#51504b 0deg 1deg,transparent 1deg 9deg);mask-image:radial-gradient(closest-side,transparent 89%,#000 90% 96%,transparent 97%),conic-gradient(from 223deg,#000 0deg 274deg,transparent 274deg);mask-composite:intersect}
+.calibration:after{background:repeating-conic-gradient(from 224deg,#393931 0deg 2deg,transparent 2deg 45deg);mask-image:radial-gradient(closest-side,transparent 85%,#000 86%),conic-gradient(from 223deg,#000 0deg 274deg,transparent 274deg)}
+.calibration .rotor{width:74%;aspect-ratio:1;border-radius:50%;display:block;position:relative;background:linear-gradient(140deg,#40524f,#171916 90%);box-shadow:inset 0 2px #696964,inset 0 -2px #161712,0 3px 2px #0d110e55,0 7px 7px #191b1633,0 0 0 1px #12130f}
+.calibration .rotor:before,.calibration .rotor:after{content:"";position:absolute;inset:0;border-radius:50%;transform:rotate(var(--deg));pointer-events:none}
+.calibration .rotor:before{background:repeating-conic-gradient(#0006 0deg 1deg,#fff2 1.5deg 2deg,transparent 2.5deg 5deg);mask-image:radial-gradient(circle closest-side,transparent 87%,black 89%)}
+.calibration .rotor:after{background:linear-gradient(#ffb475,#ffb475) center 7% / 4% 28% no-repeat}
+body.lab .calibration input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ns-resize;touch-action:none;appearance:none}
+.calibration:has(:focus-visible){outline:2px solid var(--red);outline-offset:3px}
+.calibration:has(:active) .rotor{scale:.98}
+body.lab main .bench .btn{border-radius:4px;min-height:47px;font-size:15px;border:1px solid #9f2c16;box-shadow:inset 0 1px #ffffff38,0 2px #832614,0 4px 4px #0002;background:#00635c;color:#fff;justify-content:center;min-width:46%;padding:10px 16px}
+body.lab main .bench .btn:hover{background:#962713}
+body.lab main .bench .btn:active{translate:0 2px;box-shadow:inset 0 2px #0003}
+body.lab main .bench #reverse{min-width:46px;width:46px;padding-inline:0;background:#363832;border-color:#1b1c1b;box-shadow:0 2px #242423}
+body.lab main .bench .console .textlink{color:#22241f;font-size:14px;line-height:1.45;gap:8px;justify-content:center}
+body.lab main .bench .console .textlink:hover{color:var(--red)}
+body.lab main .bench #waveStatus,.lab .console #hint,.lab .console #stepText{font:400 14px/1.46 var(--face);color:#55534b;margin:0}
+.lab #waveStatus{min-height:2.92em}
+.lab .bench .viewport .readings{padding:15px 18px}
+body.lab main .drive .rotors{order:-1}
+body.lab main .bench .drive{display:flex;align-items:stretch}
+.lab #cooling .console h3{font-size:28px}
+body.lab.embedded{background:var(--stock);color:var(--carbon)}
+body.lab.embedded main .document{padding:10px 0}
+body.lab.embedded main .bench{border:0;padding:3px 0 18px}
+body.lab.embedded main .bench details{border:0;color:#222}
+body.lab.embedded main .bench details p{color:#484842}
+@media(max-width:1000px){
+ .lab .bench .rig{grid-template-columns:minmax(0,1.6fr) minmax(284px,1fr);gap:17px}
+ .lab .bench .console{padding-inline:0}
+ .lab .bench .readings{font-size:10px}
+ .lab .bench .scope{padding:14px}
+ .labTabs a{font-size:15px}
+ .labTabs{gap:20px}
+ .lab .bench :is(.presets,.row){gap:6px}
+ .lab .bench #wave{aspect-ratio:2.12}
+ .lab .bench .presets button{font-size:12px}
+ .lab #terrain .readings{padding:12px;font-size:9px}
+}
+@media(max-width:800px){
+ .labTitle{display:block;margin-bottom:0}
+ body.lab .labTitle h1{font-size:clamp(44px,7vw,54px);margin-bottom:10px}
+ .labTabs{justify-content:space-between;gap:7px}
+ .labTabs a{font-size:14px;gap:6px}
+ .labTabs a span{font-size:10px}
+ body.lab main .document{padding-top:24px}
+ .lab .bench .rig{grid-template-columns:1fr;gap:18px;--edge:20px}
+ .lab .bench .console{padding:0 3px 5px;gap:16px}
+ .lab .bench #wave{aspect-ratio:2.88}
+ .lab .bench .rotors{padding:13px 0}
+ .lab .calibration{width:92px}
+ body.lab main .bench h2{display:block;margin:0 0 2px}
+ body.lab main .bench>p{font-size:14px;line-height:1.4;display:block;margin:3px 0 0}
+ body.lab main .bench{padding-top:15px}
+ .lab .bench .rig{margin-top:15px}
+ .lab .bench .scope canvas{margin:9px 0}
+ .lab .bench #spectrum{height:35px;gap:3px}
+ .lab .bench .presets svg{width:27px;height:15px;margin-bottom:3px}
+ body.lab main .bench .presets button{padding-block:7px;font-size:12px}
+}
+@media(max-width:520px){
+ .labTabs a span{display:none}
+ body.lab main .document{padding-top:17px}
+ .lab .bench .rig{--edge:12px;background:var(--cabinet);padding-block:13px}
+ body.lab main .bench #waveStatus{min-height:0;font-size:12px}
+ .lab .bench .console{gap:13px}
+ .lab .bench .scope{padding:11px}
+ .lab .bench .readings{font-size:10px;letter-spacing:0}
+ .lab .bench #split{font-size:12px}
+ .lab .bench .dial label{font-size:13px}
+ .lab .dial output{font-size:14px}
+ .lab .bench .dial{gap:4px}
+ .lab .bench .rotors{padding:10px 0}
+ body.lab main .bench .btn{font-size:14px;padding:9px;min-height:42px}
+ .lab #terrain .readings{letter-spacing:0}
+ #terrain .viewport .readings{gap:4px;flex-wrap:wrap}
+}
+@media(max-width:360px){
+ .labTabs a{font-size:13px}
+ .lab #terrain .readings{padding:8px;font-size:8px}
+ .lab #combine .readings,.lab #cooling .readings,.lab .bench .readings{font-size:9px}
+ .lab .bench #split{font-size:11px}
+ .lab .calibration{width:76px}
+ body.lab main .bench .presets button{font-size:11px}
+ .lab .bench .dial label{font-size:12px}
+ body.lab .bench #spectrum{gap:2px}
+}
+@media print{body.lab main .bench .rig{display:none}body.lab main .bench[hidden]{display:block!important}.labTabs{display:none}}
+
+@media(min-width:801px) and (max-height:790px){
+ body.lab:not(.embedded) main .document{padding-top:20px}
+ .labTitle{margin-bottom:15px}
+ body.lab .labTitle h1{font-size:56px}
+ .lab .bench .rig{--edge:22px;margin-top:14px}
+ .lab .bench .rotors{padding:13px 0}
+ .lab .calibration{width:106px}
+ .lab .bench .console{gap:16px}
+ .lab .bench #spectrum{height:45px}
+ .lab .bench #wave{aspect-ratio:3.2}
+}

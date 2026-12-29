@@ -1,0 +1,51 @@
+.trace-plate,.paper-progress{display:none}
+@media screen {
+.with-traces{--trace-ink:#8ee8ff;--trace-ember:#ffab76;--teal:var(--trace-ink)}
+.with-traces .intro.has-plate{position:relative;isolation:isolate}
+.with-traces .intro.has-plate{max-width:none}
+.with-traces .intro.has-plate h1{max-width:71%;text-wrap:balance}
+.with-traces .intro.has-plate p{width:min(62%,66ch)}
+.trace-plate{display:block;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.intro>.trace-plate{inset:-18px -2% auto auto;width:43%;height:auto;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 39%,#000 91%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+.with-traces .theme .has-plate{border-radius:0;aspect-ratio:1.75;background:radial-gradient(ellipse,#102238,#0b101e 63%,transparent 80%)}
+.with-traces .theme .has-plate img{visibility:hidden}
+.with-traces .theme .number{z-index:1;font-size:14px}
+.with-traces .theme .art.a0{--trace-ink:#c5adff}
+.with-traces .theme .art.a2{--trace-ink:#ffaf6c}
+.with-traces .theme .number{color:var(--trace-ink)}
+/* The scroll leaves controls and links at their native layout coordinates. */
+.trace-item{position:relative;--trace:.5;--arrival:1}
+.trace-item:is(.theme,.bench)::before{
+ content:'';position:absolute;top:-1px;left:0;right:0;height:1px;
+ background:linear-gradient(90deg,transparent,var(--trace-ink) 63%,#fff 93%,var(--trace-ember));
+ transform-origin:left;transform:scaleX(min(1,calc(var(--trace)*1.7)));opacity:calc(1 - var(--trace));pointer-events:none
+}
+.trace-item.bench>.eyebrow,.trace-item.theme h2{
+ translate:0 calc((1 - var(--arrival)) * 19px);opacity:calc(.78 + var(--arrival)*.22)
+}
+.trace-item.bench>h2,.trace-item.theme h3{translate:0 calc((1 - var(--arrival)) * 33px)}
+.with-traces .pt0{background:#c5adff}
+.with-traces .paper{scroll-margin-top:58px}
+.with-traces .paper h3 a{scroll-margin-top:70px}
+.with-traces .paper .date{transition:color .28s}
+.with-traces .paper.at-paper .date{color:var(--trace-ink)}
+.with-traces .paper-progress{
+ position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:clamp(12px,3vw,52px);pointer-events:none;height:46px;isolation:isolate;
+ background:var(--paper);font:500 13px/1 var(--face);letter-spacing:0;color:#fff;border-top:1px solid var(--line)
+}
+.paper-progress .paper-count{color:#c7d7e1;font-variant-numeric:tabular-nums}
+.paper-progress .paper-track{display:flex;align-items:center;justify-content:space-between;gap:3px;flex:1}
+.paper-track i{flex:1;height:3px;opacity:.35;transition:height .26s,opacity .23s;transform-origin:left;border-radius:3px}
+.paper-track i.past{opacity:.9}
+.paper-track i.here{height:12px;opacity:1;box-shadow:0 0 14px #78deff55}
+@media(min-width:761px) and (min-height:460px){
+ .with-traces .listing>h2,.with-traces .theme .has-plate{position:sticky;top:14vh}
+}
+@media(max-width:760px){
+ .with-traces .intro.has-plate h1,.with-traces .intro.has-plate p{width:100%;max-width:100%}
+ .intro>.trace-plate{top:-31px;right:-4%;opacity:.43;width:min(70%,320px)}
+ .with-traces .theme .has-plate{height:auto;width:100%;max-height:230px}
+ .with-traces .paper-progress{height:40px;font-size:11px}
+ .paper-progress .paper-track{gap:2px}
+}
+}

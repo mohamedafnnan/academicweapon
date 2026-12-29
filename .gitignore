@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+review/
+tools/mix.wav
+.env
+.env.*
+.DS_Store

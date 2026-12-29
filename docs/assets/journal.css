@@ -1,0 +1,133 @@
+/* Reading pages. Embedded instruments inherit the surrounding panel. */
+@media screen {
+ body:not(.home,.studio-page,.embedded){
+  background:#f5f8f7;
+ }
+ body:not(.home,.studio-page,.embedded) main {
+  --ink:#102929;--paper:#f5f8f7;--sub:#40524f;--line:#c5d1ce;
+  --oxide:#00635c;--teal:var(--oxide);--lime:var(--oxide);
+  --trace-ink:var(--oxide);--trace-ember:var(--ink);
+  color:var(--ink);color-scheme:light;background:var(--paper);accent-color:var(--oxide);
+  & ::selection{background:#bfede3;color:var(--ink)}
+  & :focus-visible{outline-color:var(--oxide)}
+  & .document{max-width:1300px}
+  & :is(h1,h2,h3){
+   font-family:var(--face);font-weight:620;line-height:1.08;
+   letter-spacing:-.028em;font-optical-sizing:auto;
+  }
+  & h3{font-weight:565;letter-spacing:-.018em;line-height:1.14}
+  & .intro h1{margin-top:.19em;font-size:clamp(52px,7.5vw,111px)}
+  & .intro p{font-size:clamp(17px,1.48vw,22px);line-height:1.5;text-wrap:pretty}
+  & .intro.has-plate p{width:min(57%,58ch)}
+  & :is(.eyebrow,.category){
+   color:var(--oxide);font-size:15px;font-weight:505;letter-spacing:0
+  }
+  & .eyebrow::before{display:none}
+  & .trace-item :is(.category,.eyebrow,.date){opacity:1}
+  & .document>.row:has(+.listing){margin-bottom:34px}
+  & .textlink{font-weight:520;font-size:17px;line-height:1.32;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  & .textlink:hover{color:var(--ink)}
+  & .entry h3:first-child{margin-top:0}
+  & .row .textlink:is(:has(svg),button),.anchorlinks .textlink{text-decoration:none}
+  & .paper .category{line-height:1.4;margin-bottom:5px}
+  & .anchorlinks{gap:7px clamp(14px,2.7vw,46px)}
+  & .anchorlinks a{color:var(--ink)}
+  & .anchorlinks .icon{color:var(--oxide);width:16px}
+  & :is(.btn,.presets button,.scope,.viewport,.search,select,.years button,.timeline,.experiment>div:first-child){border-radius:2px}
+  & .btn{background:var(--ink);font-size:17px;color:var(--paper);border:1px solid var(--ink);font-weight:490;min-height:46px;padding:12px 20px}
+  & .btn.secondary{color:var(--ink);background:transparent}
+  & .btn:hover{color:var(--paper);background:var(--oxide);border-color:var(--oxide)}
+  & .trace-item::before{background:var(--oxide)}
+  & :is(.demo,.callout,.cite){border:0;border-top:1px solid var(--ink);background:#e7efed;border-radius:0}
+  & .callout h2{margin-top:12px}
+  & .callout h2:first-child{margin-top:0}
+  & .demo details{border-color:#beb9ad}
+  & .entry p,.prose p,.twocol p{font-size:clamp(17px,1.37vw,21px);line-height:1.48;text-wrap:pretty}
+  & .listing h3{font-size:clamp(25px,2.2vw,33px)}
+  & .prose h3{font:570 clamp(21px,1.6vw,25px)/1.35 var(--face);letter-spacing:-.025em}
+
+  /* Draw the animated figures in the same ink as the opening plate. */
+  & .trace-plate{filter:brightness(0) invert(23%) sepia(91%) saturate(2199%) hue-rotate(352deg) brightness(90%);mix-blend-mode:multiply}
+  & .intro>.trace-plate{top:50%;transform:translateY(-50%);max-height:135%;object-fit:contain}
+  & .theme .art{background:none;border-radius:0}
+  & .theme .art img{filter:grayscale(1) contrast(1.3);mix-blend-mode:multiply}
+  & .theme .number{color:var(--oxide);font:500 13px/1 var(--face);top:8px;left:0}
+  & .references a{font-size:18px;line-height:1.45;font-weight:480}
+  & .references a:hover{color:var(--oxide)}
+  & .references .icon{color:var(--oxide)}
+  & .theme .trace-plate{mask-image:none}
+
+  /* Archive. Keep category colours consistent through the index and sticky reader. */
+  & .timeline{border:solid var(--line);border-width:1px 0;background:none;padding-inline:0}
+  & .tags{color:var(--sub)}
+  & .pt0{background:#00635c}
+  & .pt1{background:#1d4773}
+  & .pt2{background:#827143}
+  & .years button{color:var(--ink)}
+  & .years i{border-radius:0;height:9px}
+  & .years button:is(:hover,[aria-pressed=true]){background:#dcebe7;color:var(--ink)}
+  & .paper-progress,& .paper-count{color:var(--ink)}
+  & .paper-track i{border-radius:0;box-shadow:none}
+  & .paper .date{color:var(--ink)}
+  & .paper.at-paper .date{color:var(--oxide)}
+  & .paper h3{font-size:clamp(23px,2.1vw,32px);line-height:1.14}
+  & .paper .icon{transition:translate .2s}
+  & .paper:hover .icon{translate:4px 0}
+  & .controls select,& .search{color:var(--ink);background:transparent;border-color:#827f75}
+  & .search input::placeholder{color:#615e55}
+  & .search:focus-within{outline-color:var(--oxide)}
+  & .results button:not(:disabled):hover{color:var(--ink)}
+
+  /* Dark viewing surfaces remain self-contained within the lab. */
+  & :is(#terrain,#combine){--teal:var(--oxide)}
+  & .scope{--lime:#c0fa56}
+  & :is(.scope,.viewport) :focus-visible{outline-color:#fff}
+  & .presets button{border-color:#8a857a}
+  & .presets button:is(:hover,[aria-pressed=true]){color:white;background:var(--oxide);border-color:var(--oxide)}
+  & details{border-color:var(--line)}
+  & summary{font-size:1rem;font-weight:510}
+  & summary::marker{color:var(--oxide)}
+  & .console small{font-size:14px}
+
+  @media(max-width:760px){
+   & .intro h1{font-size:clamp(40px,11vw,68px)}
+   & .intro.has-plate p{width:100%}
+   /* Keep the small moving figure in the margin as its phase changes. */
+   & .intro>.trace-plate{top:0;right:0;width:min(28vw,120px);height:56px;transform:none;translate:none!important;opacity:1;object-position:right center}
+   & .intro.has-plate .eyebrow{max-width:68%}
+   & .intro.has-plate h1{margin-top:0}
+   & .anchorlinks{gap:0}
+   & .theme .art.has-plate{max-height:168px}
+   & .paperpage h1{font-size:clamp(32px,8.5vw,50px)}
+   & .paper .date{font-size:14px}
+   & .paper .category{font-size:14px}
+   & .tags{gap:9px 14px}
+   & :is(.demo,.callout,.cite){padding:22px 16px}
+   & .experiment .key{gap:9px;flex-wrap:wrap;font-size:12px}
+  }
+ }
+
+ /* Set the lede next to the page title on wide paper. Keep the archive
+    controls directly below it so there is room for the first result. */
+ body:not(.home,.studio-page,.embedded,.lab) main {
+  & .document{padding-top:clamp(28px,3.2vw,50px)}
+  & .intro{margin-bottom:clamp(20px,2.1vw,34px)}
+  & .intro h1{font-size:clamp(42px,5.5vw,78px);margin:0}
+  & .intro p{font-size:clamp(18px,1.5vw,22px);margin-top:12px;line-height:1.4}
+  & .anchorlinks{margin-bottom:clamp(20px,2vw,32px)}
+  & .listing,& .theme{padding-block:clamp(30px,3.5vw,52px)}
+  & .entry + .entry{padding-top:24px;margin-top:24px}
+  & .back{margin-bottom:24px}
+  & .paperpage h1{font-size:clamp(32px,3.55vw,58px);letter-spacing:-.023em;max-width:37ch;line-height:1.12;margin:16px 0}
+  & .paperpage .twocol{margin-top:32px;padding-block:32px}
+  & .paperpage .authors{margin-top:0}
+  @media(min-width:970px){
+   & .intro:not(.has-plate):has(p){
+    display:grid;grid-template-columns:46% minmax(0,1fr);column-gap:5%;
+    align-items:center;max-width:none;
+   }
+   & .intro:not(.has-plate):has(p) h1{font-size:clamp(46px,4.8vw,76px);grid-column:1}
+   & .intro:not(.has-plate) p{grid-area:1 / 2 / 3 / 3;max-width:52ch;margin:0}
+  }
+ }
+}
