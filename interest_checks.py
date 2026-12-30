@@ -27,6 +27,7 @@ with sync_playwright() as pw:
         page.click('#audio')
         page.evaluate("document.querySelector('#interests').scrollIntoView({behavior:'instant'})")
         page.wait_for_function("Number(document.querySelector('.stem').style.strokeDashoffset||1)<1")
+        page.wait_for_function("document.querySelectorAll('.interest').length === 6 && [...document.querySelectorAll('.interest')].every(el => el.getAnimations().length === 0)")
         page.screenshot(path=review/f'Interests-{w}.png')
         for i,slug in enumerate(['reading','mentoring','vegetables','succulents','music','dance']):
             page.locator('.interest').nth(i).click()

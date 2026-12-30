@@ -71,7 +71,7 @@ if(pictures.length){
    for(const entry of entries)if(entry.isIntersecting){
      const item=entry.target;
      const order=Number(item.querySelector('.keepsake')?.style.getPropertyValue('--order')||0);
-     item.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:550,delay:55*order,easing:'cubic-bezier(.19,.68,.22,1)',fill:'backwards'});
+     item.animate([{opacity:.48,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:410,delay:28*order,easing:'cubic-bezier(.19,.68,.22,1)',fill:'backwards'});
      reveal.unobserve(item);
    }
  });
