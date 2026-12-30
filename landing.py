@@ -1,4 +1,5 @@
 from driftpage import reel
+from interests import cover
 from project import project_url
 """Build route metadata and an accessible, link-first landing page."""
 from pathlib import Path
@@ -23,14 +24,14 @@ def landing(works,icon,link,root,out):
     assert [r['year']for r in records]==sorted(r['year']for r in records)
     (out/'assets/journey.json').write_text(json.dumps(records,ensure_ascii=False))
     items=''.join(f'<a href="/publications/{p["slug"]}/" data-reader="{18-i}" class="printEntry"><div class="cut" data-figure="{p["id"]}"></div><div><h3>{escape(p["chapter"])}</h3><span>{p["year"]}</span></div></a>' for i,p in enumerate(reversed(records)))
-    return f'''<div id="descent"><section id="horizon" class="etching" aria-label="Dr. Sreevidya P">
+    return f'''{cover(icon)}<div id="descent"><section id="horizon" class="etching" aria-label="Interactive ECG study">
 <div class="opening shell">
 <div class="identity">
-<h1>Dr. Sreevidya P</h1>
-<p class="department">Associate Professor<br>Electronics and Instrumentation Engineering</p>
-<p class="institution">Federal Institute of Science and Technology<br>Angamaly, Kerala, India</p>
+<p class="studyLabel">Signal lab</p>
+<h2>A heartbeat <br>on paper</h2>
+<p class="studyLede">At 72 beats a minute, how much data does one heartbeat need? Take this recorder apart, then follow the trace to my work on ECG compression.</p>
 <div class="choices">
-<a class="goRead" href="/publications/">{icon('book')} Publications</a>
+<a class="goRead" href="/lab/">Open the lab {icon('arrow')}</a>
 <button class="cinema" id="featureFilm" aria-pressed="false" hidden>{icon("play")}<span>Play film</span><b>24 s</b></button>
 </div></div>
 <figure class="mechanism" aria-label="Interactive cutaway of an illustrative ECG recorder">

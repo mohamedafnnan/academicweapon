@@ -5,7 +5,7 @@ import base64, sys
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/chromium')
     t=b.new_page(viewport={'width':1440,'height':900},device_scale_factor=2)
-    t.goto('http://127.0.0.1:'+str(int(sys.argv[1]))+'/academicweapon/',wait_until='networkidle')
+    t.goto('http://127.0.0.1:'+str(int(sys.argv[1]))+'/academicweapon/#horizon',wait_until='networkidle')
     t.wait_for_selector('#assembly.ready')
     t.evaluate("document.querySelector('#assembly').dataset.clean=''")
     t.wait_for_timeout(240)

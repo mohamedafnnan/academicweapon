@@ -112,3 +112,16 @@ document.addEventListener('story-note',e=>{
  voice=[1,1,0,2,1][e.detail];voices=5;key=[1,1.125,1.3333,.891,1][e.detail];
  if(bus){note([65.4,98,146.83,110,130.81][e.detail],ctx.currentTime,2.2,.075);chord()}
 });
+
+// When sound is enabled, the illustrated index is a six-note keyboard.
+const scale=[0,2,4,7,9,12];
+all('.cover .interest').forEach((link,index)=>{
+ const chime=()=>{
+  if(!bus||document.hidden)return;
+  const hz=293.66*2**(scale[index]/12);
+  note(hz,ctx.currentTime,.92,.06);
+  note(2*hz,ctx.currentTime,.43,.019);
+ };
+ link.addEventListener('pointerenter',chime);
+ link.addEventListener('focus',event=>{if(event.target.matches(':focus-visible'))chime()});
+});

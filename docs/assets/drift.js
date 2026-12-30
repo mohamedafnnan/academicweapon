@@ -8,7 +8,7 @@ const reel=$('#reel'),intro=$('#horizon'),box=$('#observatory'),drop=$('#descent
 const cards=all('.movement'),ids=cards.map(c=>c.id),links=all('[data-jump]'),colors=['#ffaf93','#81eaff','#ecadff','#ffbd85','#ffce92'];
 const deck=$('#papersStage'),particles=$('#rulers'),track=$('.trackLine div'),more=$('#more');
 const songs=all('.cinema'),authored=new Audio(),player=$('#audio'),freeze=$('#freeze');
-let W,H,offset,length,last=0,ambient=0,current=-1,pending=0,active=false,visible=false,ready=false,dirty=true;
+let W,H,offset,origin,length,last=0,ambient=0,current=-1,pending=0,active=false,visible=false,ready=false,dirty=true;
 let stopped=false,rolling=false,prev=-1,lag=0,mx=0,my=0,x=0,y=0,art;
 
 const scorePosition=(v)=>v<=3?-1+.5*(v/3)**2:v<19?(v-5)/4:3.5+.90*smooth(18.43,23.75,v);
@@ -43,7 +43,7 @@ async function play(){
   e.querySelector('path').setAttribute('d','M8 5v14M16 5v14')
  }
  history.replaceState(history.state,'',location.pathname+location.search);
- window.scrollTo({top:0,behavior:'instant'});update();
+ window.scrollTo({top:origin,behavior:'instant'});update();
  try{await authored.play()}catch{end()}
 }
 function move(i,focal=true,animate=true){
@@ -66,7 +66,7 @@ function resize(){
  const height=intro.offsetHeight;
 
  drop.style.setProperty('--surface',height+'px');
- W=box.clientWidth;H=box.clientHeight;offset=height-H;length=reel.offsetHeight-H;
+ W=box.clientWidth;H=box.clientHeight;origin=Math.round(drop.getBoundingClientRect().top+scrollY);offset=origin+height-H;length=reel.offsetHeight-H;
  art.resize(W,H);update()
 }
 function setLive(v){
@@ -118,12 +118,13 @@ function draw(ms){
  if(document.hidden||!visible||document.querySelector('dialog[open]'))return;
  if(rolling){
   let now=authored.currentTime;
-  const dest=now<3?offset*(now/3)+length*(1+scorePosition(now))/5.4:offset+length*(1+scorePosition(now))/5.4;
+  const dest=now<3?origin+(offset-origin)*(now/3)+length*(1+scorePosition(now))/5.4:offset+length*(1+scorePosition(now))/5.4;
   window.scrollTo({top:dest,behavior:'instant'});
   for(const e of songs)e.querySelector('b').textContent=Math.ceil(24-now)+' s';
   request()
  }
  const sy=scrollY,unit=clamp((sy-offset)/length),s=unit*5.4-1;
+ if(!ready&&sy>origin*.55)prepare();
  if(s!==prev||dirty){
   const paper=intro.classList.contains('etching');
   const opening=paper?smooth(-.67,-.405,s):smooth(-1,-.36,s);
@@ -149,7 +150,7 @@ function draw(ms){
   track.style.transform='scaleX('+unit+')';
   particles.style.setProperty('--meter',(12+76*unit)+'%');
   prev=s;
-  if(!ready&&(s>-.985||scrollY>0)){prepare()}
+
  }
  if(s<=-.997||sy>offset+length+H||s<-.68&&intro.classList.contains('etching'))return;
  if(!stopped&&s<3.7)request();
@@ -181,7 +182,7 @@ function mount(){
  $('#storyName').hidden=canvas.hidden=$('.bridge').hidden=$('.rail').hidden=$('#featureFilm').hidden=false;
  reel.inert=true;
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)update()},{rootMargin:'0px 0px 100%'}).observe($('#main'));
- const ro=new ResizeObserver(resize);ro.observe(intro);ro.observe(box);
+ const ro=new ResizeObserver(resize);ro.observe(intro);ro.observe(box);ro.observe($('.cover'));
  new MutationObserver(()=>{
   if(document.querySelector('dialog[open]'))end();
   update()
@@ -213,6 +214,6 @@ function mount(){
  addEventListener('hashchange',deep);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)end();update()});
  resize();deep();syncButtons();
- setTimeout(prepare,460)
+ if(scrollY>=origin)prepare()
 }
 mount()

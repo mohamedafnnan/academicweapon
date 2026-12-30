@@ -38,7 +38,7 @@ with sync_playwright() as p:
   t.on('request',lambda r:errors.append(r.url) if not r.url.startswith((base,'blob:','data:')) else None)
   t.add_init_script("""const Osc=AudioContext.prototype.createOscillator;window.tones=[];
   AudioContext.prototype.createOscillator=function(){const x=Osc.call(this),start=x.start.bind(x);x.start=(...args)=>{tones.push(x.frequency.value);start(...args)};return x}""")
-  t.goto(base,wait_until='networkidle');t.wait_for_timeout(840)
+  t.goto(base+'#horizon',wait_until='networkidle');t.wait_for_timeout(840)
   t.screenshot(path=out/('Recorder'+suffix+'.png'))
   a=pixels(t,'#device');t.wait_for_timeout(300)
   assert a!=pixels(t,'#device')
@@ -79,11 +79,12 @@ with sync_playwright() as p:
   assert pixels(t,'#device')==a
   if phone:t.tap('#openPrint')
   else:t.locator('#openPrint').press('Enter')
-  t.wait_for_selector('#plotDialog[open]');t.wait_for_timeout(160)
+  t.wait_for_selector('#plotDialog[open]')
+  t.wait_for_function("document.querySelector('#proof').width === 1120")
   a=pixels(t,'#proof')
   for i in range(9):
    click('#studyNext')
-   t.wait_for_timeout(130)
+   t.wait_for_function("""previous => document.querySelector('#proof').toDataURL('image/jpeg',.52) !== previous""",arg=a,timeout=5000,polling=100)
    z=pixels(t,'#proof')
    assert z!=a,i
    a=z
@@ -126,11 +127,11 @@ with sync_playwright() as p:
    t.set_viewport_size({'width':width,'height':height});t.wait_for_timeout(110)
    assert t.locator('#plotDialog').evaluate('el=>el.scrollWidth<=el.clientWidth+1'),(width,height)
   t.keyboard.press('Escape');t.wait_for_selector('#plotDialog',state='hidden')
-  t.evaluate("scrollTo({top:0,behavior:'instant'})")
+  t.evaluate("document.querySelector('#descent').scrollIntoView({behavior:'instant'})")
   t.wait_for_timeout(250)
   a=pixels(t,'#device')
   for u in [.35,.17,.0]:
-   t.evaluate("""v=>{let top=document.querySelector('#horizon').offsetHeight-innerHeight+v*(document.querySelector('#reel').offsetHeight-innerHeight)/5.4;scrollTo({top,behavior:'instant'})}""",u)
+   t.evaluate("""v=>{let top=document.querySelector('#descent').offsetTop+document.querySelector('#horizon').offsetHeight-innerHeight+v*(document.querySelector('#reel').offsetHeight-innerHeight)/5.4;scrollTo({top,behavior:'instant'})}""",u)
    t.wait_for_timeout(320)
    z=pixels(t,'#device')
    assert a!=z

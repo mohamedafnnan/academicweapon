@@ -24,6 +24,8 @@ The site inherits the custom domain of the account’s GitHub Pages site. Keep t
 
 ## Explore
 
+- [Interests](https://afnnan.dev/academicweapon/#interests) opens six illustrated pages. Try design questions from student projects, switch between technical papers, grow a bitter gourd, or adjust leaf angles in a succulent rosette. Play a phrase on seven strings or set accents in an eight-beat rhythm cycle. With the homepage sound on, focusing the six drawings plays six different notes.
+
 - **ECG recorder** · Drag the model sideways, tap it, or use the Assemble and Explode controls. Select a labelled part to isolate it. The trace is a repeating synthetic signal at 72 beats per minute.
 - **Scroll to assemble** · Scroll to fit the pieces together and bring the trace onto graph paper. Continue through [ECG compression](https://afnnan.dev/academicweapon/#pulse), [MRI](https://afnnan.dev/academicweapon/#cortex), [face and voice](https://afnnan.dev/academicweapon/#voices), [terrain](https://afnnan.dev/academicweapon/#terrain) and [papers](https://afnnan.dev/academicweapon/#papers). Each chapter also has navigation controls. Play film uses the same timeline, driven by a 24-second score. Scroll to take over.
 - **[Illustrated index](https://afnnan.dev/academicweapon/#more)** · Open one of 19 figures. The reader shows an editorial explanation, title, authors, venue, citation link and related experiment. Use Left and Right to page through the selection. Escape or browser Back returns to the page. The URL identifies the open paper. Try [the 2025 hybrid robot](https://afnnan.dev/academicweapon/?paper=quadruped-robot).
@@ -40,9 +42,13 @@ Roles and education follow [FISAT](https://fisat.ac.in/faculty/ms-sreevidya-p/) 
 
 The recorder is an original teaching model. Figure 1 of the [Texas Instruments evaluation board guide](https://www.ti.com/lit/ug/slau384a/slau384a.pdf) informed the board layout. Electrocardiograms, scan effects, terrain and signal examples are synthetic. The generic face, template brain and illustrated vehicles show concepts. The six-wheel terrain animation is separate from the quadruped design in the paper and the funded rover project. The [credits](https://afnnan.dev/academicweapon/credits/) describe the distinctions.
 
-The MediaPipe face mesh, Nilearn cortical surfaces, Three.js and Anek Latin have licence files under `assets/`.
+The MediaPipe face mesh, Nilearn cortical surfaces, Three.js, Anek Latin, Hurricane and Newsreader have licence files under `assets/`.
+
+The six personal interests come from the portfolio brief. First-person introductions are editorial copy. The illustrations are imagined scenes. The equal-tempered notes and eight-beat rhythmic cycle are demonstrations. They make no claim about the professor’s instruments, dance school, or repertoire.
 
 ## Editing
+
+- `interests.py` defines the illustrations, captions and six pages. `assets/folio.css` sets the print styles. `assets/folio.js` handles the botanical transition and loads either `garden.js` or `cycle.js` for the interactive studies.
 
 - `content/works.json` holds publication records in reverse chronological order. Keep the audit IDs, original author order and slugs stable. The associated summaries and instrument choices live in `content/destinations.json`. Each ID needs a corresponding drawing in `assets/plates.js`.
 - `build.py` writes page templates, metadata, archive filters and citations. `landing.py` joins records to their summaries. `driftpage.py` defines chapters, links and paper controls. The index and chapter references are curated for this selection of 19. Update counts, indices, chapter links and tests if the selection changes. Use a fresh output directory when removing old routes.

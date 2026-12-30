@@ -28,12 +28,12 @@ with sync_playwright() as pw:
     t.on('pageerror',lambda e:issues.append(str(e)))
     t.on('requestfailed',lambda r: issues.append(('failed',r.url)) if r.failure!='net::ERR_ABORTED' else None)
     t.on('request',lambda r:issues.append(('external',r.url)) if not r.url.startswith((base,'blob:')) else None)
-    paths=['','research/','teaching/','projects/','projects/rover-the-dawn/','about/','contact/','publications/','404.html','lab/','credits/','particles/']+['publications/'+p['slug']+'/' for p in works]
+    paths=['','research/','teaching/','projects/','projects/rover-the-dawn/','about/','contact/','publications/','404.html','lab/','credits/','particles/']+['interests/'+k+'/' for k in ['dance','reading','vegetables','succulents','mentoring','music']]+['publications/'+p['slug']+'/' for p in works]
     assert not issues
     for i,path in enumerate(paths):
         t.set_viewport_size({'width':1440,'height':900})
         goto(t,path)
-        if i<13:review(t,path or 'home')
+        if i<19:review(t,path or 'home')
         for w in (1440,1024,768,390,320):
             t.set_viewport_size({'width':w,'height':820})
             extra=t.evaluate('document.documentElement.scrollWidth-window.innerWidth')

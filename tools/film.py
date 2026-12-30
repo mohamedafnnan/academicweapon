@@ -17,7 +17,7 @@ with sync_playwright() as pw:
   const tasks=Array.from(rq.values());rq.clear();tasks.forEach(f=>f(3000+i*50));
  }
  """)
- t.goto('http://127.0.0.1:'+str(int(sys.argv[1]))+'/academicweapon/',wait_until='networkidle')
+ t.goto('http://127.0.0.1:'+str(int(sys.argv[1]))+'/academicweapon/#horizon',wait_until='networkidle')
  t.evaluate("document.fonts.ready")
  t.add_style_tag(content='*{transition:none!important;scroll-behavior:auto!important;animation:none!important}')
  t.wait_for_function("document.querySelector('#assembly .calloutPart')",polling=100)

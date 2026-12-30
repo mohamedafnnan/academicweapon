@@ -4,6 +4,7 @@ from html import escape as esc
 import json,shutil,math,re
 from figures import images
 from landing import landing
+from interests import topics, entry, sampler
 ROOT=Path(__file__).resolve().parent
 from project import SITE as OUT, PUBLIC_URL, project_links
 permalinks = []
@@ -17,7 +18,7 @@ assert all(re.fullmatch(r'\d{4}',p['year']) and p['kind'] in ('Conference paper'
 assert all(not url or url.startswith('https://') for p in WORKS for url in (p['url'] or p['publisher'],))
 shutil.copytree(ROOT/'assets',OUT/'assets',dirs_exist_ok=True)
 images(OUT/'assets')
-nav=[('research','Research'),('publications','Publications'),('projects','Projects'),('teaching','Teaching'),('lab','Lab'),('about','About')]
+nav=[('about','About'),('research','Research'),('publications','Publications'),('projects','Projects'),('teaching','Teaching'),('lab','Lab'),('interests','Interests')]
 orcid='https://orcid.org/0000-0002-8479-181X'
 fisat='https://fisat.ac.in/faculty/ms-sreevidya-p/'
 dept='https://fisat.ac.in/department/electronics-and-instrumentation-engineering/'
@@ -36,10 +37,13 @@ paths.update({'expand':'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6','close':'M5 5l14 14
 paths['soundwave']='M2 10v4 M6 6v12 M10 2v20 M14 7v10 M18 4v16 M22 10v4'
 paths['grid']='M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h6v6h-6z'
 paths['tune']='M2 7h4m6 0h10M2 17h10m6 0h4M12 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0M18 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0'
-def brand():return '<a class="brand" aria-label="Dr. Sreevidya P, home" href="/"><img src="/assets/signature.svg" width="78" height="46" alt=""></a>'
+def brand():return '<a class="brand" aria-label="Dr. Sreevidya P, home" href="/"><img src="/assets/monogram.svg" width="123" height="75" alt=""></a>'
 def output(slug,title,desc,body,ld=None):
     active=slug.split('/')[0]
     def item(k,name):
+        if k=='interests':
+            here=' aria-current="true"' if active=='interests' else ''
+            return f'<a href="/#interests"{here}>Interests</a>'
         current=' aria-current="page"'if k==active else ''
         return f'<a href="/{k+"/" if k else ""}"{current}>{name}</a>'
     navitems=''.join(item(*x)for x in nav)
@@ -48,6 +52,12 @@ def output(slug,title,desc,body,ld=None):
     extra='<script type="module" src="/assets/workbench.js"></script>' if not slug else ''
     custom='<link rel="stylesheet" href="/assets/drift.css"><script type="module" src="/assets/drift.js"></script>' if not slug else '' if active in ('404','particles') else '<link rel="stylesheet" href="/assets/inside.css"><script type="module" src="/assets/inside.js"></script>'
     if active=='publications':extra+='<script type="module" src="/assets/catalog.js"></script>'
+    if active == 'interests':
+        module = {'music':'cycle','dance':'cycle','vegetables':'garden','succulents':'garden'}.get(slug.split('/')[-1])
+        if module:
+            extra+=f'<link rel="stylesheet" href="/assets/{module}.css">'
+    if not slug:
+        extra+='<link rel="preload" href="/assets/display.woff2" as="font" type="font/woff2" crossorigin>'
     if slug == '404':
         metadata = '<meta name="robots" content="noindex">'
     else:
@@ -56,14 +66,14 @@ def output(slug,title,desc,body,ld=None):
         metadata = f'<link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}">'
     page=f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(unique)}</title>{extra}
-<meta name="description" content="{esc(desc)}">{metadata}<meta name="theme-color" content="#f5f8f7">
-<meta property="og:title" content="{esc(unique)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website">
-<link rel="icon" href="/assets/signature.svg" type="image/svg+xml"><link rel="preload" as="font" crossorigin href="/assets/anek.woff2">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/atlas.css">{custom}<link rel="stylesheet" href="/assets/journal.css"><link rel="stylesheet" href="/assets/edition.css"><link rel="stylesheet" href="/assets/bench.css"><link rel="stylesheet" href="/assets/reader.css"><script type="module" src="/assets/atlas.js"></script><script type="application/ld+json">{schema}</script><script defer src="/assets/site.js"></script></head>
+<meta name="description" content="{esc(desc)}">{metadata}<meta name="theme-color" content="#fcf6ea">
+<meta property="og:title" content="{esc(unique)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="{PUBLIC_URL}assets/rhythm.webp">
+<link rel="icon" href="/assets/monogram.svg" type="image/svg+xml"><link rel="preload" as="font" crossorigin href="/assets/anek.woff2">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/atlas.css">{custom}<link rel="stylesheet" href="/assets/journal.css"><link rel="stylesheet" href="/assets/edition.css"><link rel="stylesheet" href="/assets/bench.css"><link rel="stylesheet" href="/assets/reader.css"><link rel="stylesheet" href="/assets/folio.css"><script type="module" src="/assets/folio.js"></script><script type="module" src="/assets/atlas.js"></script><script type="application/ld+json">{schema}</script><script defer src="/assets/site.js"></script></head>
 <body class="{"studio-page" if active=="particles" else active or "home"}"><a class="skip" href="#main">Skip to content</a>
 <header><div class="shell head">{brand()}<nav aria-label="Primary" id="nav">{navitems}</nav>
 <div class="tools"><button hidden id="audio" aria-pressed="false" aria-label="Sound off"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
-<a class="contactBtn" href="/contact/">Contact</a></div>
+<a class="contactBtn" href="/contact/">Contact {icon("ext")}</a></div>
 <button hidden class="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">{icon('menu')}</button></div></header>
 <main id="main" tabindex="-1">{body}</main>
 <footer><div class="shell"><div class="foot">{brand()}<div>Electronics &amp; Instrumentation Engineering<br>FISAT, Angamaly, Kerala, India</div>
@@ -108,7 +118,7 @@ def home():
 <a class="spectrum" href="/lab/" aria-label="Open the waveform synthesizer"><img src="/assets/harmonics.svg" width="620" height="325" loading="lazy" alt=""></a></div></section>
 <section class="shell block">{group('Selected publications','/publications/','All publications')}<div class="papers">{''.join(paperrow(paper[k])for k in ['R033','R031','R037','R047'])}</div></section>'''
 author={'@context':'https://schema.org','@type':'Person','name':'Dr. Sreevidya P','jobTitle':'Associate Professor','worksFor':{'@type':'CollegeOrUniversity','name':'Federal Institute of Science and Technology'},'sameAs':[orcid,fisat],'knowsAbout':areas}
-output('','Home','Dr. Sreevidya P, Associate Professor of Electronics and Instrumentation Engineering at FISAT, Kerala. Biomedical signals, multimodal computing and robotics.',landing(WORKS,icon,link,ROOT,OUT),author)
+output('','Home','Dr. Sreevidya P, Associate Professor of Electronics and Instrumentation Engineering at FISAT, Kerala. Research, mentoring, vegetable gardening, succulent farming, music and classical dance.',landing(WORKS,icon,link,ROOT,OUT),author)
 output('particles','Particle studies','Rotate the face, cortex and rover models and open the related publications.',home(),author)
 
 def filterbar():
@@ -184,8 +194,10 @@ def visual():
 <p id="peak" aria-live="polite">The moving average smooths out rapid oscillations.</p><p>Set the window to one sample and the two traces coincide. At 13 samples, a full cycle of the slower ripple averages to zero. Seven samples cancel the faster ripple.</p></div></div>
 <details><summary>Signal definition and sample values</summary><p>The synthetic input at integer n is 0.58 sin(2πn/100) + 0.20 sin(2πn/13) + 0.14 cos(2πn/7). The moving average includes equal numbers of samples on either side of n. The same formula supplies values beyond the edges of the graph.</p>
 <p id="points">The input reaches a maximum of 0.917 in the displayed interval.</p></details></section>'''
+def vignette(position,url,label):
+    return f'<a class="vignette plate{position}" href="{url}"><span aria-hidden="true"></span>{label} {icon("arrow")}</a>'
 def research():
-    return '<div class="shell document">'+lead('Research','Dr. Sreevidya P works on signal processing and multimodal computing. Her doctoral research examined how computers estimate personality traits from several sources of information.')+strip(list(zip(keys,areas))+[('signal','Moving average')])+theme(0,'Speech and facial expression','In a 2024 study, Sreevidya, J. Aravinth and Sathishkumar Samiappan described how an attention layer weighs cues from a speaker’s expression, tone of voice and words. The model predicts labels assigned to recordings. Those labels cannot tell us how a speaker actually feels.',['R033','R031'])+theme(1,'Ultrasound and ECG','Smoothing an ultrasound scan can remove the grain known as speckle, but it can also blur the edge of a tissue layer. Sreevidya and her co-authors used wavelet filters that distinguish details by size and direction. They also studied wavelets as a way of compressing ECG recordings.',['R037','R038','R039'])+visual()+theme(2,'Landslide warnings','The warning system uses rainfall and slope angle alongside two properties of the soil. Moisture measures how much water the soil holds. Shear strength describes how well it resists sliding. The team used these measurements in a machine learning model for early warning.',['R034','R036','R047'])+'</div>'
+    return '<div class="shell document">'+lead('Research','Dr. Sreevidya P works on signal processing and multimodal computing. Her doctoral research examined how computers estimate personality traits from several sources of information.')+strip(list(zip(keys,areas))+[('signal','Moving average')])+vignette(0,'/interests/music/','Listen to a signal')+theme(0,'Speech and facial expression','In a 2024 study, Sreevidya, J. Aravinth and Sathishkumar Samiappan described how an attention layer weighs cues from a speaker’s expression, tone of voice and words. The model predicts labels assigned to recordings. Those labels cannot tell us how a speaker actually feels.',['R033','R031'])+theme(1,'Ultrasound and ECG','Smoothing an ultrasound scan can remove the grain known as speckle, but it can also blur the edge of a tissue layer. Sreevidya and her co-authors used wavelet filters that distinguish details by size and direction. They also studied wavelets as a way of compressing ECG recordings.',['R037','R038','R039'])+visual()+theme(2,'Landslide warnings','The warning system uses rainfall and slope angle alongside two properties of the soil. Moisture measures how much water the soil holds. Shear strength describes how well it resists sliding. The team used these measurements in a machine learning model for early warning.',['R034','R036','R047'])+'</div>'
 output('research','Research','Multimodal affect computing, biomedical signal processing and intelligent systems, with an interactive demonstration of signal smoothing.',research())
 
 def listblock(anchor,heading,rows):
@@ -202,7 +214,7 @@ ip=listblock('intellectual-property','Intellectual property',[
 ('Indian patent application','A Novel Apparatus for Detecting Invasion of Bugs in Petrol Based Vehicles','FISAT and Sreevidya P filed application 202341081363 A on 30 November 2023. The Indian Patent Office published it on 26 January 2024.</p><p>The listed inventors are Sreevidya P, Ambily A R, Amritha M, Rishikesh Biju and Abhishek A P.</p><p>'+link('https://search.ipindia.gov.in/IPOJournal/Journal/Patent','Patent Office Journal 04/2024, Part I, p. 8415','textlink','ext')),
 ('Registered design','Automated Bitter Gourd Harvesting Device','FISAT lists Sreevidya P, Derin T Jose, Beenu Riju and Vinitha V for registered design 444956-001.</p><p>'+link('https://fisat.ac.in/iprlist/','FISAT register, entry 31','textlink','ext'))])
 rover='''<section id="rover" class="callout"><div><div class="eyebrow">FISAT research grant, 2024–25</div><h2>ROVER – The Dawn</h2></div><div><p>FISAT approved ₹8,00,000 for a proposed autonomous rover. The design brief calls for a platform for planetary exploration, industrial inspection and disaster response.</p>'''+link('/projects/rover-the-dawn/','Project and funding details')+'</div></section>'
-output('projects','Projects','Engineering projects, student mentorship and intellectual property at FISAT.',document(lead('Projects','FISAT lists Sreevidya as principal investigator for its 2024–25 ROVER grant. She has also supervised student teams working on agricultural robots and landslide warnings.')+strip([('rover','ROVER'),('student-work','Student projects'),('intellectual-property','Intellectual property')]),rover+mentoring+link(dept+'?py=73','Student achievements at FISAT','textlink','ext')+ip))
+output('projects','Projects','Engineering projects, student mentorship and intellectual property at FISAT.',document(lead('Projects','FISAT lists Sreevidya as principal investigator for its 2024–25 ROVER grant. She has also supervised student teams working on agricultural robots and landslide warnings.')+strip([('rover','ROVER'),('student-work','Student projects'),('intellectual-property','Intellectual property')]),rover+vignette(1,'/interests/vegetables/','In the vegetable garden')+mentoring+link(dept+'?py=73','Student achievements at FISAT','textlink','ext')+ip))
 output('projects/rover-the-dawn','ROVER – The Dawn','Scope and funding of the intelligent autonomous rover project at FISAT.',document('<div class="back">'+link('/projects/','Projects','textlink reverse','left')+'</div>'+lead('ROVER – The Dawn','Development of an Intelligent Autonomous Rover Platform for Planetary Exploration, Industrial Inspection and Disaster Response.'),listblock('scope','Project scope',[
 ('','Autonomous navigation','The proposal calls for a rover that can sense its surroundings and decide where to move when an operator cannot steer it directly.'),
 ('Principal investigator','Dr. Sreevidya P','Electronics and Instrumentation Engineering, Federal Institute of Science and Technology, Angamaly, Kerala.'),
@@ -225,7 +237,7 @@ lab=listblock('laboratory','Laboratory &amp; mentoring',[
 ('','Process Control Laboratory','Sreevidya is one of the faculty members associated with the Process Control Laboratory at FISAT.</p><p>'+link(dept+'?py=46','Laboratory information','textlink','ext')),
 ('','NPTEL courses','She has mentored students taking online courses through the National Programme on Technology Enhanced Learning.'),
 ('','Student projects','Her students have built communication aids and designed robots to harvest vegetables and identify pests.</p><p>'+link('/projects/#student-work','Student projects and awards'))])
-output('teaching','Teaching','Selected courses, laboratory work, student mentoring and an interactive detector model.',document(lead('Teaching','At FISAT, Sreevidya teaches electronics and instrumentation. She has run workshops on programmable logic controllers, LabVIEW and Raspberry Pi.')+strip([('courses','Courses'),('detector','Interactive detector'),('laboratory','Laboratory and mentoring')]),courses+module+lab+'<div class="row">'+link('/lab/','Open the signal lab','btn','ext')+link('/research/#signal','Adjust a moving average')+'</div>'))
+output('teaching','Teaching','Selected courses, laboratory work, student mentoring and an interactive detector model.',document(lead('Teaching','At FISAT, Sreevidya teaches electronics and instrumentation. She has run workshops on programmable logic controllers, LabVIEW and Raspberry Pi.')+strip([('courses','Courses'),('detector','Interactive detector'),('laboratory','Laboratory and mentoring')]),vignette(2,'/interests/mentoring/','Mentoring student teams')+courses+module+lab+'<div class="row">'+link('/lab/','Open the signal lab','btn','ext')+link('/research/#signal','Adjust a moving average')+'</div>'))
 career=listblock('career','Career',[
 ('Since July 2026','Associate Professor','Department of Electronics and Instrumentation Engineering, FISAT.'),
 ('2007–2026','Lecturer and Assistant Professor','She joined as a lecturer in April 2007 and served as Assistant Professor from 2009 to June 2026.'),
@@ -238,7 +250,7 @@ education=listblock('education','Education',[
 service=listblock('service','Academic service',[
 ('','Editorial work and translation','In February 2024, Sreevidya served on the editorial board of <em>Futuristic Trends in Artificial Intelligence</em>. She also worked on the NPTEL Control System text translation project.</p><p>'+link(dept+'?py=74','Department record','textlink','ext')),
 ('','Professional memberships','Life member of the Indian Society for Technical Education and the Energy Conservation Society, India.')])
-output('about','About','Career, academic qualifications and service of Dr. Sreevidya P, Associate Professor at FISAT.',document(lead('Dr. Sreevidya P','Sreevidya joined the Federal Institute of Science and Technology in 2007. She is now an Associate Professor in the Department of Electronics and Instrumentation Engineering at FISAT, Kerala.')+'<div class="row">'+link(fisat,'Faculty profile','textlink','ext')+link(orcid,'ORCID record','textlink','ext')+'</div>',career+education+service))
+output('about','About','Career, academic qualifications and service of Dr. Sreevidya P, Associate Professor at FISAT.',document(lead('Dr. Sreevidya P','Sreevidya joined the Federal Institute of Science and Technology in 2007. She is now an Associate Professor in the Department of Electronics and Instrumentation Engineering at FISAT, Kerala.')+'<div class="row">'+link(fisat,'Faculty profile','textlink','ext')+link(orcid,'ORCID record','textlink','ext')+'</div>',vignette(3,'/interests/dance/','Classical dance and rhythm')+career+education+service)+sampler(heading='Personal interests'))
 output('contact','Contact','Contact Dr. Sreevidya P through her official faculty profile at FISAT.',document(lead('Contact','Dr. Sreevidya P’s email address is on her FISAT faculty page.'),f'''<div class="callout"><div><h2>Dr. Sreevidya P</h2><p>Associate Professor<br>Electronics &amp; Instrumentation Engineering</p></div><div><p>Federal Institute of Science and Technology<br>Angamaly, Kerala, India</p>{link(fisat,'Faculty page at FISAT','btn','ext')}</div></div><div class="row">{link(orcid,'ORCID 0000-0002-8479-181X','textlink','ext')}{link(dept,'Department website','textlink','ext')}</div>'''))
 output('404','Page not found','Return to the portfolio.',document(lead('Page not found'),link('/','Go to homepage','btn')))
 (OUT/'.nojekyll').write_text('')
@@ -248,10 +260,11 @@ output('credits','Credits','How the interactive illustrations were made.',docume
 ('','Illustrated index','The 19 line drawings and summaries accompany the selected papers. Each citation gives the original title, authors and source.'),
 ('','Signal plotter','Two oscillations trace a Lissajous curve. Shifting the phase between successive traces gives the drawing depth. Adjust the frequency ratio or draw on the plot, then save the result as an SVG file.'),
 ('','Research film','The heart is a geometric drawing. The ECG and voice traces are synthetic. A moving light simulates a scan of the cortical template. The rover is an imagined vehicle. The film uses no patient records or experimental results.'),
+('','Personal interests','The illustrated people and gardens are imagined scenes. The dance and music examples teach rhythm and pitch. They do not identify a particular dance tradition or instrument as Sreevidya’s own.'),
 ('','Generic face','The face uses points sampled from the Google MediaPipe <a href="https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj">canonical face model</a>, with added iris detail, shading and particle motion. This generic model depicts no faculty member. <a href="/assets/mediapipe-LICENSE.txt">Apache 2.0 licence</a>.'),
 ('','Cortical surface','The <a href="https://github.com/nilearn/nilearn/tree/main/nilearn/datasets/data/fsaverage5">fsaverage5 surface template</a> distributed by Nilearn, derived from FreeSurfer, was resampled into particles. It contains no participant data from these studies. <a href="/assets/nilearn-LICENSE.txt">Nilearn licence</a>.'),
 ('','Rover concept','The six-wheel vehicle illustrates terrain sensing. The funded ROVER project has a separate brief. Its physical design may differ from the illustration.'),
-('','Sound and imaging','The signals, sounds and interactive models are illustrative. The 3D detector uses <a href="/assets/vendor/three-LICENSE">Three.js</a>. Ek Type designed <a href="/assets/anek-license.txt">Anek Latin</a>, the typeface used throughout this site.')])+link(fisat,'Faculty profile at FISAT','textlink','ext')))
+('','Sound and imaging','The signals, sounds and interactive models are illustrative. The 3D detector uses <a href="/assets/vendor/three-LICENSE">Three.js</a>. Ek Type designed <a href="/assets/anek-license.txt">Anek Latin</a>, used for body text. The headings use <a href="/assets/newsreader-license.txt">Newsreader</a> and the greeting uses <a href="/assets/hurricane-license.txt">Hurricane</a>.')])+link(fisat,'Faculty profile at FISAT','textlink','ext')))
 def dial(key,name,a,b,v,step=1):
     return f'<div class="dial"><label for="{key}">{name}</label><div class="calibration"><span class="rotor" aria-hidden="true"></span><input type="range" min="{a}" max="{b}" step="{step}" value="{v}" id="{key}" aria-describedby="knobHelp"></div><output id="{key}Val" for="{key}">{v}</output></div>'
 synth=f'''<section class="bench" id="sound"><h2>Waveform synthesizer</h2><p>Draw one cycle, press Play tone and turn the Harmonics dial.</p>
@@ -296,6 +309,9 @@ worktop=f'''<div class="labTitle"><h1>Signal lab</h1><div class="labTabs" aria-l
 <span class="sr" id="knobHelp">Drag up or right to increase. Use arrow keys for fine adjustment.</span>
 <noscript>Enable JavaScript to operate the instruments. The notes below explain each one.</noscript>'''
 output('lab','Signal lab','Draw and hear a waveform, drive a rover, align sensor readings or step through a magnetic cooling cycle.',document(worktop,synth+trail+fusion+cooling))
+
+for index,(key,title,description,*_) in enumerate(topics):
+    output('interests/'+key,title,description,entry(index,icon,paper))
 
 (OUT/'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

@@ -1,0 +1,122 @@
+.garden-plate {
+  --jade:#103f37;
+  --madder:#a43e20;
+  display:grid;
+  justify-items:stretch;
+  gap:7px;
+  min-width:0;
+  color:var(--jade);
+  font:450 16px/1.28 var(--sans, sans-serif);
+  container-type:inline-size;
+}
+.garden-plate canvas {
+  display:block;
+  width:100%;
+  max-width:494px;
+  height:auto;
+  aspect-ratio:512/338;
+  justify-self:center;
+}
+.garden-plate .garden-knobs {
+  display:grid;
+  gap:2px;
+  width:min(96%,460px);
+  justify-self:center;
+}
+.garden-plate .garden-scale {
+  display:grid;
+  grid-template-columns:102px 1fr 61px;
+  gap:12px;
+  align-items:center;
+  min-height:36px;
+  font:500 16px/1.2 var(--sans,sans-serif);
+}
+.garden-plate input[type=range]{
+  width:100%;
+  min-width:0;
+  height:32px;
+  appearance:none;
+  margin:0;
+  background:transparent;
+  cursor:pointer;
+  accent-color:var(--madder);
+}
+.garden-plate input[type=range]::-webkit-slider-runnable-track {
+  height:3px;
+  background:linear-gradient(to right, var(--jade) var(--position), #c8b999 var(--position));
+  border-radius:2px;
+}
+.garden-plate input[type=range]::-moz-range-track {
+  height:3px;
+  background:linear-gradient(to right, var(--jade) var(--position), #c8b999 var(--position));
+}
+.garden-plate input[type=range]::-webkit-slider-thumb {
+  appearance:none;
+  height:17px;
+  width:17px;
+  margin-top:-7px;
+  border-radius:100%;
+  background:var(--madder);
+  box-shadow:0 0 0 2px #fcf6ea;
+}
+.garden-plate input[type=range]::-moz-range-thumb {
+  height:17px;
+  width:17px;
+  border:0;
+  border-radius:100%;
+  background:var(--madder);
+  box-shadow:0 0 0 2px #fcf6ea;
+}
+.garden-plate .garden-value {
+  text-align:right;
+  color:var(--madder);
+  font:550 16px/1.15 var(--sans,sans-serif);
+  font-variant-numeric:tabular-nums;
+}
+.garden-plate .garden-note{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  column-gap:12px;
+  font-size:15px;
+  line-height:1.3;
+  margin-top:2px;
+}
+.garden-plate .garden-note button {
+  background:transparent;
+  padding:0;
+  border:0;
+  cursor:pointer;
+  color:var(--madder);
+  font:560 15px/1.2 var(--sans,sans-serif);
+  min-height:36px;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:4px;
+}
+.garden-plate .garden-note button:hover{color:var(--jade)}
+.garden-plate :is(button,input):focus-visible{outline:2px solid var(--madder);outline-offset:2px}
+.garden-plate .garden-fruit{
+  grid-template-columns:auto 1fr;
+}
+.garden-plate .garden-steps {
+  display:flex;
+  justify-content:space-between;
+  margin-top:-6px;
+  color:#594931;
+  font-size:14px;
+}
+.garden-plate .garden-stage{
+  margin-top:6px;
+  font-size:16px;
+  line-height:1.3;
+  min-height:2.6em;
+  text-wrap:pretty;
+}
+.garden-plate .garden-stage strong{color:var(--madder);font-weight:600}
+@container (max-width:390px) {
+  .garden-plate .garden-scale{grid-template-columns:80px 1fr 49px;gap:6px}
+  .garden-plate .garden-fruit{grid-template-columns:auto 1fr}
+  .garden-plate :is(.garden-scale,.garden-value,.garden-note,.garden-note button,.garden-stage){font-size:14px}
+}

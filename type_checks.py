@@ -44,10 +44,10 @@ with sync_playwright() as p:
  for w,h in sizes:
   t.set_viewport_size(dict(width=w,height=h));t.wait_for_timeout(130)
   r=t.evaluate("""async()=>{await document.fonts.ready;
-    const name=document.querySelector('.identity h1'),box=name.getBoundingClientRect(),c=getComputedStyle(name);
+    const name=document.querySelector('.byline h1'),box=name.getBoundingClientRect(),c=getComputedStyle(name);
     return [c.fontFamily,c.fontWeight,c.fontStretch,Math.round(name.scrollWidth-name.clientWidth),document.documentElement.scrollWidth-innerWidth,Math.round(box.right-innerWidth)]
   }""")
-  if not r[0].startswith('Anek') or r[3]>4 or r[4]>0 or r[5]>0:issues.append((w,h,r))
+  if not r[0].startswith('Newsreader') or r[3]>4 or r[4]>0 or r[5]>0:issues.append((w,h,r))
  print('Name and font checks for',len(sizes),'viewports.',issues)
  assert not issues,issues
  b.close()

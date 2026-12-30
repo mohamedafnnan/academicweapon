@@ -170,7 +170,7 @@ export async function recorder(){
  canvas.onpointerup=e=>{if(e.pointerId===held&&Math.abs(at-e.clientX)<5)set(value>.5?0:1,true)};
  canvas.onlostpointercapture=()=>held=-1;
  new ResizeObserver(request).observe(holder);
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;request()}).observe(root);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;request()},{rootMargin:"0px 0px 85%"}).observe(root);
  new MutationObserver(request).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
  new MutationObserver(request).observe(root,{attributes:true,attributeFilter:['class','data-unwind']});
  document.addEventListener('visibilitychange',request);
