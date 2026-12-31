@@ -1,3 +1,5 @@
+if(document.querySelector(".frontArt,.keepsake,.vignette"))import("./ink.js");
+
 // Only the selected interest loads its instrument.
 const panel=document.querySelector('[data-instrument]');
 if(panel){
@@ -65,19 +67,6 @@ if(front){
  front.addEventListener('pointerleave',()=>{marked=false});
  document.addEventListener('visibilitychange',start)
 }
-const pictures=document.querySelectorAll('.interest,.vignette');
-if(pictures.length){
- const reveal=new IntersectionObserver(entries=>{
-   for(const entry of entries)if(entry.isIntersecting){
-     const item=entry.target;
-     const order=Number(item.querySelector('.keepsake')?.style.getPropertyValue('--order')||0);
-     item.animate([{opacity:.48,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:410,delay:28*order,easing:'cubic-bezier(.19,.68,.22,1)',fill:'backwards'});
-     reveal.unobserve(item);
-   }
- });
- pictures.forEach(item=>reveal.observe(item))
-}
-
 // A vine grows into a trace as the illustrated index leaves the page.
 const tendril=document.querySelector('.tendril');
 if(tendril){

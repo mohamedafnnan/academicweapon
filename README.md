@@ -24,6 +24,9 @@ The site inherits the custom domain of the account’s GitHub Pages site. Keep t
 
 ## Explore
 
+- [Paint along](https://afnnan.dev/academicweapon/?ink=backwaters) opens a sketchbook of 11 illustrations. Choose a miniature or use the left and right arrows. Drag the timeline to study how the ink spreads. In **Paint by hand**, drag over the sketch to bring out its colours. With the canvas focused, move the brush with the arrow keys, press Space to dab, or hold Shift while moving. The download icon saves a PNG. Your strokes stay on each page until you close the sketchbook.
+- **30s film** plays the illustrations with the portfolio’s instrumental score. The browser fetches the video only when you open it.
+
 - [Interests](https://afnnan.dev/academicweapon/#interests) opens six illustrated pages. Try design questions from student projects, switch between technical papers, grow a bitter gourd, or adjust leaf angles in a succulent rosette. Play a phrase on seven strings or set accents in an eight-beat rhythm cycle. With the homepage sound on, focusing the six drawings plays six different notes.
 
 - **ECG recorder** · Drag the model sideways, tap it, or use the Assemble and Explode controls. Select a labelled part to isolate it. The trace is a repeating synthetic signal at 72 beats per minute.
@@ -68,3 +71,11 @@ The source archive includes the rendered assets. The following commands only app
 python3 tools/film.py 3000 ../frames
 ffmpeg -framerate 20 -i ../frames/%04d.jpg -i tools/mix.wav -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart ../Inside-the-Signal.mp4
 ```
+
+## How the paintings work
+
+The illustrations come from three local WebP files. Each has its own sequence of timed brush paths in `assets/ink-engine.js` and `assets/brushwork.js`. A worker computes where the paper first absorbs pigment. The canvas draws graphite, wet ink, colour and the drying edge. The original artwork takes over when the last stroke finishes. It also works on its own if scripting or canvas is unavailable.
+
+Run `python3 ink_checks.py` with the local server running to test the animations, touch controls, history, keyboard navigation, download and static fallbacks. Pass a local path to axe.js to run the accessibility audit too.
+
+To render the short film, run `python3 tools/ink-film.py` with the same server running. This optional export needs Playwright, Chromium and FFmpeg with librubberband. The master and web copy go into `review/`. The hosted video is `assets/in-ink.mp4`.
