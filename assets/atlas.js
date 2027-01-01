@@ -1,3 +1,4 @@
+import {notes,soundBank,menuPhrase,savePhrase} from './swara.js';
 const projectBase=new URL('../',import.meta.url).pathname;
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 
@@ -15,19 +16,107 @@ function chord(){
  const notes=[[146.83,220,293.66,369.99,440,659.25],[130.81,196,261.63,329.63,392,587.33],[110,164.81,220,277.18,329.63,493.88]][voice];
  notes.slice(0,voices).forEach((n,i)=>note(n*key,ctx.currentTime+i*.155,4.7-i*.3,.042/(1+i*.6)));
 }
-if(window.AudioContext&&document.querySelector('.home,.studio-page')){
+let strings;
+const backing=$('.home,.studio-page');
+if(window.AudioContext&&audio){
+ audio.title='Turn on sound to play the seven menu strings';
  audio.hidden=false;
  audio.onclick=async()=>{
   if(bus){
    clearInterval(beat);const prev=bus;prev.gain.setTargetAtTime(0,ctx.currentTime,.045);
    setTimeout(()=>prev.disconnect(),400);bus=null
   }else{
-   ctx??=new AudioContext();await ctx.resume();bus=ctx.createGain();bus.connect(ctx.destination);chord();beat=setInterval(chord,4450)
+   ctx??=new AudioContext();
+   await ctx.resume();
+   bus=ctx.createGain();bus.connect(ctx.destination);
+   strings=soundBank(ctx,bus);
+   strings.play(0,.45);
+   if(backing){chord();beat=setInterval(chord,4450)}
   }
+  $('#nav').classList.toggle('tuned',!!bus);
+  audio.title=bus?'Turn off sound':'Turn on sound to play the seven menu strings';
   audio.setAttribute('aria-pressed',String(!!bus));audio.lastElementChild.textContent=bus?'Sound on':'Sound off';audio.setAttribute('aria-label',audio.lastElementChild.textContent)
  };
  document.addEventListener('visibilitychange',()=>{if(bus){if(document.hidden)ctx.suspend();else ctx.resume()}})
 }
+// Seven links, seven strings. Play a phrase here and carry it to Music.
+const musicIndex=$('.cover .interest[href*="/music/"]');
+const originalLabel=musicIndex?.lastElementChild.textContent;
+function scoreLabel(){
+ if(musicIndex)musicIndex.lastElementChild.textContent=menuPhrase().length?'Play your tune':originalLabel;
+}
+addEventListener('pageshow',scoreLabel);
+scoreLabel();
+const playLink=[];
+const stringsInMenu=all('#nav a').map((link,i)=>{
+ const ink=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ ink.setAttribute('viewBox','0 -12 100 24');
+ ink.setAttribute('preserveAspectRatio','none');
+ ink.setAttribute('aria-hidden','true');
+ ink.classList.add('pluckedLine');
+ ink.innerHTML='<path fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" d="M0 0H100"/>';
+ link.append(ink);
+ link.setAttribute('aria-label',link.textContent.trim());
+ link.dataset.swara=notes[i];
+ let frame,fade;
+ function vibrate(){
+  cancelAnimationFrame(frame);
+  clearTimeout(fade);
+  link.classList.add('ringing');
+  const start=performance.now();
+  function draw(now){
+   const t=Math.max(0,now-start);
+   const displacement=16*Math.cos(t*(.053+i*.003))*Math.exp(-t*.0058);
+   ink.firstChild.setAttribute('d','M0 0Q50 '+displacement+' 100 0');
+   if(t<700)frame=requestAnimationFrame(draw);
+   else fade=setTimeout(()=>link.classList.remove('ringing'),100);
+  }
+  draw(start);
+ }
+ function pick(){
+  vibrate();
+  if(!bus||document.hidden)return;
+  strings.play(i,.55);
+  savePhrase(menuPhrase().concat(i));
+  scoreLabel();
+  document.dispatchEvent(new CustomEvent('menu-note',{detail:i}));
+ }
+ link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pick()});
+ link.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')pick()});
+ link.addEventListener('focus',()=>{if(link.matches(':focus-visible'))pick()});
+ playLink.push(pick);
+ return vibrate;
+});
+document.addEventListener('string-plucked',e=>stringsInMenu[e.detail]?.());
+// With the narrow menu open, a swipe can play all seven notes without
+// activating a link. Keyboard clicks and taps use the same instrument.
+const bridge=document.createElement('div');
+bridge.className='menuStrings';
+bridge.setAttribute('role','group');
+bridge.setAttribute('aria-label','Play a tune with the menu');
+bridge.innerHTML='<div>'+notes.map((name,i)=>'<button type="button" data-key="'+i+'">'+name+'</button>').join('')+'</div><a href="'+projectBase+'interests/music/">Play it back in Music →</a>';
+$('#nav').append(bridge);
+const keys=Array.from(bridge.querySelectorAll('button'));
+let brushing=-1,pressed=-1;
+function sweep(i){
+ if(pressed===i||i<0)return;
+ pressed=i;
+ playLink[i]();
+ keys[i].animate([{transform:'translateY(-5px)',color:'#ce641b'},{transform:'translateY(0)'}],{duration:430});
+}
+function release(){brushing=pressed=-1}
+keys.forEach((b,i)=>{
+ b.onclick=e=>{if(e.detail===0){sweep(i);release()}};
+ b.onpointerdown=e=>{
+  if(e.button!==0)return;
+  b.setPointerCapture(e.pointerId);
+  brushing=e.pointerId;sweep(i);
+ };
+ b.onpointermove=e=>{
+  if(e.pointerId===brushing)sweep(keys.indexOf(document.elementFromPoint(e.clientX,e.clientY)));
+ };
+ b.onlostpointercapture=release;
+});
 if($('.stage')){
  let canvas=$('.particles canvas');
  const stage=$('.stage'),still=$('#still'),command=$('.command');
@@ -114,13 +203,11 @@ document.addEventListener('story-note',e=>{
 });
 
 // When sound is enabled, the illustrated index is a six-note keyboard.
-const scale=[0,2,4,7,9,12];
+const scale=[0,1,2,4,5,6];
 all('.cover .interest').forEach((link,index)=>{
  const chime=()=>{
   if(!bus||document.hidden)return;
-  const hz=293.66*2**(scale[index]/12);
-  note(hz,ctx.currentTime,.92,.06);
-  note(2*hz,ctx.currentTime,.43,.019);
+  strings.play(scale[index],.36);
  };
  link.addEventListener('pointerenter',chime);
  link.addEventListener('focus',event=>{if(event.target.matches(':focus-visible'))chime()});

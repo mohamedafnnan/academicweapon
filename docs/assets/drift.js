@@ -5,7 +5,7 @@ import {lightfield} from './fieldwork.js';
 import {smooth,clamp} from './constellation.js';
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 const reel=$('#reel'),intro=$('#horizon'),box=$('#observatory'),drop=$('#descent'),canvas=$('#lightfield');
-const cards=all('.movement'),ids=cards.map(c=>c.id),links=all('[data-jump]'),colors=['#ffaf93','#81eaff','#ecadff','#ffbd85','#ffce92'];
+const cards=all('.movement'),ids=cards.map(c=>c.id),links=all('[data-jump]'),colors=['#ffbf8b','#93e6df','#f7c3df','#ffd09b','#ffce92'];
 const deck=$('#papersStage'),particles=$('#rulers'),track=$('.trackLine div'),more=$('#more');
 const songs=all('.cinema'),authored=new Audio(),player=$('#audio'),freeze=$('#freeze');
 let W,H,offset,origin,length,last=0,ambient=0,current=-1,pending=0,active=false,visible=false,ready=false,dirty=true;
@@ -17,6 +17,7 @@ function syncButtons(){
  const el=$('#score');el.hidden=player.hidden&&!rolling;
  el.setAttribute('aria-pressed',String(value));el.setAttribute('aria-label',el.lastChild.textContent=value?'Sound on':'Sound off');
  stopped=freeze.getAttribute('aria-label')==='Play animation';
+ drop.classList.toggle('nightStill',stopped);
  $('#hold').setAttribute('aria-label',stopped?'Play animation':'Pause animation');
  $('#hold path').setAttribute('d',freeze.querySelector('path').getAttribute('d'));
  if(stopped)end();
@@ -183,6 +184,7 @@ function mount(){
  reel.inert=true;
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)update()},{rootMargin:'0px 0px 100%'}).observe($('#main'));
  const ro=new ResizeObserver(resize);ro.observe(intro);ro.observe(box);ro.observe($('.cover'));
+ if($('#fieldbook'))ro.observe($('#fieldbook'));
  new MutationObserver(()=>{
   if(document.querySelector('dialog[open]'))end();
   update()

@@ -16,6 +16,8 @@ python3 serve.py
 
 Open [the local site](http://127.0.0.1:3000/academicweapon/). This server mimics the public project path and returns the custom 404 page. The optional browser checks use Python Playwright and Chromium at `/usr/bin/chromium`. Run `python3 integrated_checks.py` with the server active to exercise the illustrated papers and the lab.
 
+Run `python3 river_checks.py` to check the four riverside scenes at ten screen sizes. Run `python3 practice_checks.py` to follow a tune from the menu, a beat pattern from the verandah, and a saved paper from the reader into the garden. The last two checks also accept a `PORTFOLIO_URL` environment variable ending in `/academicweapon/`.
+
 ## Deploy
 
 GitHub Pages serves `/docs` on the `main` branch. After editing the source files, run the build and checks above. Commit the updated source and `docs/` together and push to `main`. Pages publishes the static files including the sitemap and the 404 page.
@@ -29,10 +31,12 @@ The site inherits the custom domain of the account’s GitHub Pages site. Keep t
 
 - [Interests](https://afnnan.dev/academicweapon/#interests) opens six illustrated pages. Try design questions from student projects, switch between technical papers, grow a bitter gourd, or adjust leaf angles in a succulent rosette. Play a phrase on seven strings or set accents in an eight-beat rhythm cycle. With the homepage sound on, focusing the six drawings plays six different notes.
 
+- **[Follow the boat](https://afnnan.dev/academicweapon/#verandah)** · Change the accents of the eight beats. Take the pattern into the dance study or scroll to the garden. Slide across the magnified gourd to change the grip and inspect the corresponding voltage on the workbench. The teaching example uses a simulated 0.5 V per newton. At the oscilloscope, switch between the bells, the grip and a simulated ECG.
+- **Menu strings** · Turn sound on and move across the seven navigation links. On a phone, open the menu and drag across the notes. [Music](https://afnnan.dev/academicweapon/interests/music/) plays back your last 16 notes. The menu phrase and dance accents stay in this tab when session storage is available.
 - **ECG recorder** · Drag the model sideways, tap it, or use the Assemble and Explode controls. Select a labelled part to isolate it. The trace is a repeating synthetic signal at 72 beats per minute.
 - **Scroll to assemble** · Scroll to fit the pieces together and bring the trace onto graph paper. Continue through [ECG compression](https://afnnan.dev/academicweapon/#pulse), [MRI](https://afnnan.dev/academicweapon/#cortex), [face and voice](https://afnnan.dev/academicweapon/#voices), [terrain](https://afnnan.dev/academicweapon/#terrain) and [papers](https://afnnan.dev/academicweapon/#papers). Each chapter also has navigation controls. Play film uses the same timeline, driven by a 24-second score. Scroll to take over.
-- **[Illustrated index](https://afnnan.dev/academicweapon/#more)** · Open one of 19 figures. The reader shows an editorial explanation, title, authors, venue, citation link and related experiment. Use Left and Right to page through the selection. Escape or browser Back returns to the page. The URL identifies the open paper. Try [the 2025 hybrid robot](https://afnnan.dev/academicweapon/?paper=quadruped-robot).
-- **Reading list** · Save records in this browser. Under Contents, choose Saved and export the selection as BibTeX. When persistent storage is blocked, the list lasts for this page visit. The [publication archive](https://afnnan.dev/academicweapon/publications/) also exports filtered results.
+- **[Illustrated index](https://afnnan.dev/academicweapon/#more)** · Open one of 19 figures. Each paper has a drawing with an annotated detail, an editorial explanation, citation links and an experiment. Open “Try a design question” and compare feedback on two approaches. The prompts are original teaching exercises. Use Left and Right to page through the selection. Escape or browser Back returns to the page. The URL identifies the open paper. Try [the 2025 hybrid robot](https://afnnan.dev/academicweapon/?paper=quadruped-robot).
+- **[Reading garden](https://afnnan.dev/academicweapon/?garden=1)** · Save a paper to grow a numbered succulent. Choose its pot to reopen the paper. Under Contents, choose Saved and export the selection as BibTeX. When persistent storage is blocked, the list lasts for this page visit. The [publication archive](https://afnnan.dev/academicweapon/publications/) also exports filtered results.
 - **[Lab](https://afnnan.dev/academicweapon/lab/)** · Draw a waveform and listen to its harmonics, drive a simulated rover, align noisy signals or step through a magnetic cooling cycle. The sound panel can export a two-second WAV.
 - **[Signal plotter](https://afnnan.dev/academicweapon/#plotter)** · Choose a curve, change the frequency ratio, bend it with a hand-drawn line and save the drawing as an SVG with 99 paths. Use Hear ratio to play both frequencies.
 - **Other instruments** · Explore the [particle studies](https://afnnan.dev/academicweapon/particles/), [smoothing filter](https://afnnan.dev/academicweapon/research/#signal) and [imaging detector](https://afnnan.dev/academicweapon/teaching/#detector).
@@ -50,6 +54,9 @@ The MediaPipe face mesh, Nilearn cortical surfaces, Three.js, Anek Latin, Hurric
 The six personal interests come from the portfolio brief. First-person introductions are editorial copy. The illustrations are imagined scenes. The equal-tempered notes and eight-beat rhythmic cycle are demonstrations. They make no claim about the professor’s instruments, dance school, or repertoire.
 
 ## Editing
+
+- `fieldbook.py`, `assets/river.js` and `assets/riverside.js` build the four scenes. `assets/swara.js` shares the musical scale, synthesizer and rhythm settings. `assets/cover-map.js` links the cover painting and its index.
+- The paper reader uses `assets/fieldnotes.js` for drawing annotations, `assets/mentor.js` for question pairs and `assets/paper-garden.js` for the plants.
 
 - `interests.py` defines the illustrations, captions and six pages. `assets/folio.css` sets the print styles. `assets/folio.js` handles the botanical transition and loads either `garden.js` or `cycle.js` for the interactive studies.
 

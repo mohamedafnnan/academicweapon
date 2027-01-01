@@ -1,0 +1,22 @@
+#reader .mentor{margin:8px 0 0;padding:0;border-top:1px solid var(--rule)}
+#reader .mentor summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font:510 17px/1.25 var(--sans);color:var(--pine)}
+#reader .mentor summary::-webkit-details-marker{display:none}
+#reader .mentor summary svg{color:var(--russet);width:27px;flex:none;transform-origin:33% 70%;transition:transform .3s}
+#reader .mentor summary::after{content:"";margin-left:auto;margin-right:5px;width:8px;height:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .3s}
+#reader .mentor[open] summary::after{transform:rotate(225deg)}
+#reader .mentor :is(summary:hover,summary:focus-visible) svg{transform:rotate(-14deg)}
+#reader .mentor[open] summary{color:var(--russet)}
+#reader .mentorNote{border-left:2px solid #caa183;padding:2px 4px 4px 16px;margin:3px 0 8px 9px}
+#reader .mentor[open] .mentorNote{animation:openNote .28s ease-out}
+@keyframes openNote{from{opacity:.4;translate:0 4px}}
+#reader #mentorPrompt{font:500 clamp(21px,1.66vw,27px)/1.21 var(--serif);color:var(--pine);letter-spacing:-.02em;margin:0 0 6px;text-wrap:pretty}
+#reader .mentorOptions{counter-reset:choice}
+#reader .mentorOptions button{counter-increment:choice;position:relative;width:100%;text-align:left;line-height:1.22;min-height:44px;padding-block:5px;gap:10px;isolation:isolate}
+#reader .mentorOptions button::before{content:counter(choice,upper-alpha);font:500 15px/1 var(--sans);width:22px;height:22px;flex:none;display:grid;place-items:center;border:1px solid #a78351;border-radius:46% 55% 46% 60%;box-sizing:border-box}
+#reader .mentorOptions button[aria-pressed=true]::before{background:var(--pine);color:var(--ivory);border-color:var(--pine);outline:1px solid #b07b43;outline-offset:2px}
+#reader #mentorReply{margin:8px 0 0;color:var(--ink);font:430 17px/1.36 var(--sans);text-wrap:pretty}
+#reader #mentorReply:empty{display:none}
+@media(max-width:490px){
+ #reader .mentorNote{padding-left:10px;margin-left:2px}
+ #reader #mentorReply{font-size:16px}
+}

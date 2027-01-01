@@ -1,5 +1,6 @@
 const projectBase=new URL('../',import.meta.url).pathname;
 import {plate} from './plates.js';
+import {plant,sprig} from './paper-garden.js';
 
 // A single history entry for the open reader, even after paging through the set.
 export function reader(records){
@@ -12,7 +13,8 @@ export function reader(records){
  panel.innerHTML=`
   <div class="readerBar">
    <button id="readerIndex" aria-expanded="false" aria-controls="readerContents">${icon('M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12')}<span>Contents</span></button>
-   <button id="readerSave" aria-pressed="false">${icon('M6 3h12v18l-6-4-6 4z')}<span>Save</span></button>
+   <button id="readerGarden" hidden aria-controls="readerContents"><span></span><span>Garden</span></button>
+   <button id="readerSave" aria-pressed="false" title="Save to your reading garden">${sprig}<span>Save</span></button>
    <button id="readerClose" autofocus aria-label="Close paper">${icon('M5 5l14 14M19 5 5 19')}</button>
   </div>
   <article id="readerPage">
@@ -33,7 +35,7 @@ export function reader(records){
     <button id="readerSaved" aria-pressed="false">Saved</button>
    </div>
    <ol id="readerList"></ol>
-   <p id="readerEmpty" hidden>Choose Save on a paper to add it here.</p>
+   <p id="readerEmpty" hidden>${sprig}Choose All to browse the papers. Each one you save grows a plant here.</p>
   </section>
   <div id="readerPager" class="readerBar">
    <button id="readerBack" aria-label="Previous paper">${arrow}<span>Previous</span></button>
@@ -54,10 +56,30 @@ export function reader(records){
   const ids=JSON.parse(localStorage.getItem(key)||'[]');
   if(Array.isArray(ids))saved=new Set(records.filter(r=>ids.includes(r.id)).map(r=>r.id));
  }catch{durable=false}
+ const archive=document.querySelector('#more .printIndex .sectionhead a');
+ const shelf=document.createElement('button');
+ shelf.id='openGarden';
+ shelf.setAttribute('aria-haspopup','dialog');
+ shelf.innerHTML=sprig+'<span></span>';
+ archive?.before(shelf);
+ function labelGarden(){
+  const name='Reading garden'+(saved.size?' ('+saved.size+')':'');
+  shelf.lastElementChild.textContent=name;
+  $('Garden').firstElementChild.textContent=name;
+  $('Garden').title=name;
+ }
+ labelGarden();
  const selection=()=>records.filter(r=>!savedOnly||saved.has(r.id));
  function mark(){
   const active=saved.has(records[idx].id);
-  $('Save').setAttribute('aria-pressed',String(active));
+  const save=$('Save');
+  const change=active?'Remove from reading garden':'Save to reading garden';
+  save.title=change;
+  save.querySelector('svg').remove();
+  save.insertAdjacentHTML('afterbegin',active?plant(records[idx],fmt(idx)):sprig);
+  save.setAttribute('aria-pressed',String(active));
+  $('Garden').hidden=!saved.size;
+  labelGarden();
   $('Save').querySelector('span').textContent=active?'Saved':'Save';
   $('Save').setAttribute('aria-label',active?'Remove from saved papers':'Save paper');
  }
@@ -65,14 +87,18 @@ export function reader(records){
   $('All').setAttribute('aria-pressed',String(!savedOnly));
   $('Saved').setAttribute('aria-pressed',String(savedOnly));
   show('Saved','Saved ('+saved.size+')');
+  show('Heading',savedOnly?'Reading garden':'Papers');
   const list=$('List');
+  list.classList.toggle('potShelf',savedOnly);
   list.replaceChildren();
   records.slice().reverse().forEach((p,n)=>{const i=records.length-n-1;
    if(savedOnly&&!saved.has(p.id))return;
    const row=document.createElement('li'),button=document.createElement('button');
    button.dataset.record=i;
    if(i===idx)button.setAttribute('aria-current','true');
-   for(const text of [fmt(i),p.year,p.chapter]){
+   if(savedOnly)button.innerHTML=plant(p,fmt(i));
+   const caption=savedOnly?['Fig. '+fmt(i)+' · '+p.year,p.chapter]:[fmt(i),p.year,p.chapter];
+   for(const text of caption){
     const part=document.createElement('span');part.textContent=text;button.append(part)
    }
    button.title=p.title;
@@ -87,10 +113,11 @@ export function reader(records){
   $('Page').hidden=$('Pager').hidden=open;
   $('Contents').hidden=$('Tools').hidden=!open;
   $('Save').hidden=open;
+  $('Garden').hidden=open||!saved.size;
   $('Index').setAttribute('aria-expanded',String(open));
   $('Index').querySelector('span').textContent=open?'Back to paper':'Contents';
   panel.setAttribute('aria-labelledby',open?'readerHeading':'readerTitle');
-  if(open)index()
+  if(open)index();
  }
  function paper(i){
   const p=records[i];
@@ -112,8 +139,11 @@ export function reader(records){
    if(panel.contains(document.activeElement)&&document.activeElement.disabled)$('Title').focus({preventScroll:true})
   }
  }
- function updateURL(i,push=false){
-  const u=new URL(location.href);u.searchParams.set('paper',records[i].slug);u.hash='';
+ function updateURL(i,push=false,garden=false){
+  const u=new URL(location.href);
+  u.searchParams.delete(garden?'paper':'garden');
+  u.searchParams.set(garden?'garden':'paper',garden?'1':records[i].slug);
+  u.hash='';
   if(push)history.pushState({...history.state,readerOrigin:y},'',u);
   else history.replaceState(history.state,'',u)
  }
@@ -121,7 +151,7 @@ export function reader(records){
   if(!records[i])return;
   paper(i);updateURL(i)
  }
- function open(i,origin){
+ function open(i,origin,garden=false){
   if(!panel.open){
    source=origin||null;
    y=origin?scrollY:(history.state?.readerOrigin??scrollY);
@@ -132,9 +162,13 @@ export function reader(records){
    const chapter=origin.closest('#reel')?.querySelector('[aria-current="step"]');
    const fragment=chapter?.hash||(origin.closest('#more')?'#more':null);
    if(fragment&&location.hash!==fragment)history.replaceState(history.state,'',fragment);
-   updateURL(i,true)
+   updateURL(i,true,garden)
   }
   paper(i);
+  if(garden){
+   savedOnly=true;
+   contents(true);
+  }
   if(!panel.open)panel.showModal()
  }
  function dismiss(){
@@ -147,11 +181,21 @@ export function reader(records){
  }
  function close(){
   if(history.state?.readerOrigin!=null){history.back();return}
-  const u=new URL(location.href);u.searchParams.delete('paper');
+  const u=new URL(location.href);u.searchParams.delete('paper');u.searchParams.delete('garden');
   history.replaceState(history.state,'',u);
   dismiss()
  }
+ function plot(origin){
+  let latest=records.length-1;
+  while(latest>0&&saved.size&&!saved.has(records[latest].id))latest--;
+  open(latest,origin,true);
+ }
+ shelf.onclick=()=>plot(shelf);
+ $('Garden').onclick=()=>{
+  savedOnly=true;contents(true);$('Heading').focus({preventScroll:true});
+ };
  function restore(){
+  if(new URL(location.href).searchParams.get('garden')==='1'){plot();return}
   const slug=new URL(location.href).searchParams.get('paper');
   const i=records.findIndex(r=>r.slug===slug);
   if(i>=0)open(i);else dismiss()
@@ -178,7 +222,10 @@ export function reader(records){
  $('Close').onclick=close;
  $('Back').onclick=()=>turn(idx+1);
  $('Next').onclick=()=>turn(idx-1);
- $('Index').onclick=()=>contents($('Contents').hidden);
+ $('Index').onclick=()=>{
+  contents($('Contents').hidden);
+  if($('Contents').hidden&&new URL(location.href).searchParams.has('garden'))updateURL(idx);
+ };
  $('List').onclick=e=>{
   const button=e.target.closest('button[data-record]');
   if(button){turn(+button.dataset.record);$('Title').focus({preventScroll:true})}

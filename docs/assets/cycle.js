@@ -1,7 +1,6 @@
 // Carnatic rhythm and pitch illustrations. All sounds are synthesized on demand.
 const tau = Math.PI * 2;
-const notes = ['Sa', 'Ri', 'Ga', 'Ma', 'Pa', 'Dha', 'Ni'];
-const pitches = [0, 2, 4, 5, 7, 9, 11].map(step => 240 * 2 ** (step / 12));
+import {notes,pitches,soundBank,getAccents,setAccents,menuPhrase,savePhrase} from './swara.js';
 const actions = ['Clap', 'Little finger', 'Ring finger', 'Middle finger', 'Clap', 'Wave', 'Clap', 'Wave'];
 const repeat = (n, draw) => Array.from({length:n}, (_, i) => draw(i)).join('');
 const round = n => Number(n.toFixed(2));
@@ -140,47 +139,6 @@ function instrument(id) {
     </div>`;
 }
 
-// Short inharmonic partials model brass. The longer string tones decay
-// faster in the high harmonics, so each note softens as it rings.
-function soundBank() {
-  let context;
-  const cache = new Map();
-  function generate(audio, key) {
-    const bell = key < 0;
-    const rate = audio.sampleRate;
-    const sample = audio.createBuffer(1, Math.floor(rate*(bell ? .44 : 1.42)), rate);
-    const channel = sample.getChannelData(0);
-    const partials = bell ? [764,1191,1435,1955,2560,3120,4570] : [1,2,3.005,4.008,5.02,7.04];
-    partials.forEach((partial, i)=>{
-      const hz = bell ? partial * (key === -2 ? .84 : 1) : pitches[key]*partial;
-      const delay = bell ? i%3*.008 : 0;
-      const gain = (bell ? .105 : .20) / (1+.47*i);
-      const decay = bell ? 13+i*2 : 3.9+.9*i;
-      for(let j=Math.ceil(delay*rate); j<channel.length; j++){
-        const t=j/rate-delay;
-        const body= Math.sin(hz*t*tau) + (bell ? .48*Math.sin((hz*1.012)*t*tau) : .22*Math.sin((hz+1.6)*t*tau));
-        channel[j]+=gain * Math.min(1,t*420) * Math.exp(-t*decay) * body;
-      }
-    });
-    return sample;
-  }
-  return {
-    play(key,volume=1) {
-      if(!window.AudioContext)return false;
-      context ??= new AudioContext();
-      if(context.state==='suspended')context.resume();
-      if(!cache.has(key))cache.set(key,generate(context,key));
-      const source=context.createBufferSource(), level=context.createGain();
-      source.buffer=cache.get(key);
-      level.gain.value=volume;
-      source.connect(level).connect(context.destination);
-      source.start();
-      return true;
-    },
-    close() { context?.close(); cache.clear(); }
-  };
-}
-
 export function mountCycle(element, kind){
   const dance=kind==='dance', id='swara-'+(++serial);
   const wrap=document.createElement('div');
@@ -233,6 +191,7 @@ export function mountCycle(element, kind){
   function pluck(i){
     const string=controls[i].querySelector('.cy-string');
     const start=performance.now();
+    document.dispatchEvent(new CustomEvent('string-plucked',{detail:i}));
     playTone(i);
     controls.forEach((b,j)=>{
       b.classList.toggle('cy-on',i===j);
@@ -277,12 +236,13 @@ export function mountCycle(element, kind){
   function refreshAccents(){
     controls.forEach((b,i)=>b.setAttribute('aria-pressed',String(accents[i])));
   }
-  function resetStudy(){
+  function resetStudy(restore=false){
     stop();
     cursor=0;
     tip.textContent=hint;
     if(dance){
-      accents=[true,false,false,false,true,false,true,false];
+      if(!restore)setAccents([true,false,false,false,true,false,true,false]);
+      accents=getAccents();
       wrap.querySelector('input').value=88;
       find('speed').textContent='88 bpm';
       find('gesture').textContent=actions[0];
@@ -290,7 +250,8 @@ export function mountCycle(element, kind){
       controls.forEach(b=>b.classList.remove('cy-on'));
       refreshAccents();
     }else{
-      sequence=[];
+      if(!restore)savePhrase([]);
+      sequence=menuPhrase();
       cancelAnimationFrame(frame);
       controls.forEach(b=>{
         b.classList.remove('cy-on');
@@ -298,6 +259,7 @@ export function mountCycle(element, kind){
       });
       wave(0,null);
       phrase();
+      if(sequence.length)tip.textContent='From the menu · '+tip.textContent;
     }
   }
   if(dance){
@@ -307,6 +269,7 @@ export function mountCycle(element, kind){
     b.onclick=()=>{
       if(dance){
         accents[i]=!accents[i];
+        setAccents(accents);
         refreshAccents();
         if(!running){strike(i);cursor=(i+1)%8;}
       }else{
@@ -326,12 +289,28 @@ export function mountCycle(element, kind){
     if(dance)beat();
     else {cursor=0;melody();}
   };
-  clear.onclick=resetStudy;
-  resetStudy();
+  clear.onclick=()=>resetStudy();
+  resetStudy(true);
+  function pickFromMenu(e){
+    if(dance)return;
+    stop();
+    sequence=sequence.slice(-15).concat(e.detail);
+    phrase();
+    wave(e.detail,null);
+  }
+  function restoreBeat(e){
+    if(!e.persisted||!dance)return;
+    accents=getAccents();
+    refreshAccents();
+  }
+  window.addEventListener('pageshow',restoreBeat);
+  document.addEventListener('menu-note',pickFromMenu);
   function visibility(){ if(document.hidden)stop(); }
   document.addEventListener('visibilitychange',visibility);
   return ()=>{
     document.removeEventListener('visibilitychange',visibility);
+    window.removeEventListener('pageshow',restoreBeat);
+    document.removeEventListener('menu-note',pickFromMenu);
     stop();
     cancelAnimationFrame(frame);
     sound.close();

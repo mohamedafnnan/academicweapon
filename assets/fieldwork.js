@@ -1,6 +1,7 @@
 // The traces are illustrative. The point sets are teaching figures.
 import {constellation,loadClouds,clamp,mix,smooth} from './constellation.js';
 import {terrain} from './terrain-flight.js';
+import {backwater} from './nightwater.js';
 const {sin,cos,PI,min,max,abs,exp,floor,round,sqrt}=Math,tau=PI*2;
 const frac=x=>x-floor(x),rand=i=>frac(sin(i*551.843+1.234)*23453.57);
 const colors=['#e94623','#08659b','#483f86','#b6572c'];
@@ -73,22 +74,23 @@ function voice(g,x,y,L,s,t,a){
 export function lightfield(canvas){
  const g=canvas.getContext('2d',{alpha:false});
 
- const cloud=constellation();
+ const cloud=constellation(), water=backwater();
  let w=0,h=0,scale=1,quality=true,prepared=false;
  function resize(width,height){
   w=width;h=height;scale=min(devicePixelRatio||1.4,1.75,sqrt(1750000/max(1,w*h)));
   canvas.width=round(w*scale);canvas.height=round(h*scale);
-  g.setTransform(scale,0,0,scale,0,0)
+  g.setTransform(scale,0,0,scale,0,0);
+  water.resize(w,h,w<=760&&h>w*.97)
  }
  function frame(s,t,dx,dy){
   if(s>3.71)return;
   const phone=w<=760&&h>w*.97;
-  const L=phone?min(w*1.14,h*.576):min(w*.653,h*.969);
+  const L=phone?min(w*1.05,h*(h<715?.459:.509)):min(w*.631,h*.887);
   const x=(phone?w*.5:w*.716)+dx*L*.03;
-  const y=(phone?h*.295:h*.483)+dy*L*.024;
+  const y=(phone?h*(h<715?.242:.265):h*.456)+dy*L*.024;
   const transition=1-smooth(0,.34,abs(frac(s)-.5));
   const travel=smooth(2.28,2.74,s)*(1-smooth(3.26,3.79,s));
-  g.globalAlpha=1;g.fillStyle='#030610';g.fillRect(0,0,w,h);
+  g.globalAlpha=1;g.fillStyle='#071a1d';g.fillRect(0,0,w,h);
   if(travel<1){
    const p=max(0,floor(s)),next=min(colors.length-1,p+1),u=smooth(.19,.81,s-p);
    g.save();g.globalCompositeOperation='lighter';
@@ -99,6 +101,7 @@ export function lightfield(canvas){
    g.restore();
 
   }
+  if(travel<1)water.draw(g,s,t,x,1-travel,quality);
   if(s<2.73){
    const a=1-smooth(2.24,2.68,s);
    g.save();g.globalAlpha=a;
@@ -113,11 +116,12 @@ export function lightfield(canvas){
   if(travel>0){g.save();g.globalAlpha=travel;terrain(g,w,h,clamp(s-2.5),t);g.restore()}
   const scrim=g.createLinearGradient(0,0,phone?0:w,phone?h:0);
   if(phone){
-   scrim.addColorStop(0,'#02061189');scrim.addColorStop(.14,'#01041100');scrim.addColorStop(.405,'#01041100');scrim.addColorStop(.563,'#040615ed');scrim.addColorStop(1,'#03050c')
+   scrim.addColorStop(0,'#041714df');scrim.addColorStop(.14,'#02131000');scrim.addColorStop(h<715?.42:.46,'#081f1a00');scrim.addColorStop(h<715?.487:.536,'#071b1bfa');scrim.addColorStop(1,'#061616')
   }else{
-   scrim.addColorStop(0,'#030511fb');scrim.addColorStop(.31,'#030511de');scrim.addColorStop(.59,'#03041000')
+   scrim.addColorStop(0,'#041612a4');scrim.addColorStop(.38,'#041714df');scrim.addColorStop(.55,'#040b1000')
   }
-  g.globalAlpha=1;g.fillStyle=scrim;g.fillRect(0,0,w,h)
+  g.globalAlpha=1;g.fillStyle=scrim;g.fillRect(0,0,w,h);
+
  }
  return {resize,frame,prepare(){if(!prepared){prepared=true;return Promise.all(loadClouds())}},setLite(){quality=false}}
 }

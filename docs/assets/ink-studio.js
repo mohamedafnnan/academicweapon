@@ -1,14 +1,21 @@
 import {paint} from './ink-engine.js';
 
+const project=new URL('../',import.meta.url);
 const subjects=[
-  ['backwaters','By the backwaters'],['reading','An open book'],
-  ['mentoring','A shared notebook'],['vegetables','From the garden'],
-  ['succulents','A spiral of leaves'],['music','The veena'],['dance','Ankle bells'],
-  ['scope','An oscilloscope trace'],['harvest','Beneath the trellis'],
-  ['lab','At the workbench'],['verandah','On the verandah']
+  ['backwaters','By the backwaters','Sreevidya’s work at FISAT','about/#career'],
+  ['reading','An open book','Explore three papers','interests/reading/'],
+  ['mentoring','A shared notebook','Try a design review','interests/mentoring/'],
+  ['vegetables','From the garden','Grow a bitter gourd','interests/vegetables/'],
+  ['succulents','A spiral of leaves','Change the spiral of a rosette','interests/succulents/'],
+  ['music','The veena','Play seven notes','interests/music/'],
+  ['dance','Ankle bells','Keep an eight-beat cycle','interests/dance/'],
+  ['scope','An oscilloscope trace','Draw a wave and hear it','lab/#sound'],
+  ['harvest','Beneath the trellis','See the harvester registration','projects/#intellectual-property'],
+  ['lab','At the workbench','Explore student projects','projects/#student-work'],
+  ['verandah','On the verandah','Read the paper on leaf recognition','publications/leaf-recognition/']
 ];
 const signs={
-  left:'M22 12H2m9-9-9 9 9 9',right:'M2 12h20m-9-9 9 9-9 9',
+  open:'M5 19 19 5M6 5h13v13',left:'M22 12H2m9-9-9 9 9 9',right:'M2 12h20m-9-9 9 9-9 9',
   close:'M4 4l16 16M20 4 4 20',save:'M12 2v14m-6-6 6 6 6-6M3 15v6h18v-6',
   pause:'M8 4v16M16 4v16',play:'M6 3v18l14-9z',again:'M3 11A9 9 0 1 1 5 18M3 4v7h7',
   undo:'M3 8h11a6 6 0 0 1 0 12H9M8 3 3 8l5 5',clear:'M3 6h18M6 6l1 15h10l1-15m-9 0V3h6v3m-5 4v7m4-7v7'
@@ -44,9 +51,12 @@ export function openBook(nib,after) {
         ${tool('left','Previous illustration')}
         <div class="ink-stage" data-id="stage"></div>
         ${tool('right','Next illustration')}
-        <div data-id="status" role="status"></div>
       </div>
       <div class="ink-panel">
+        <div class="ink-footnote">
+          <div data-id="status" role="status"></div>
+          <a data-id="route"><span></span>${sign('open')}</a>
+        </div>
         <div class="ink-controls">
           <div data-id="watch" class="ink-tray">
             ${tool('play','Pause painting','pause')}
@@ -75,6 +85,7 @@ export function openBook(nib,after) {
   });
 
   let index=0,opener=null,art=null,serial=0,manual=false,clock=0,progress=0,start=0;
+  let flourish;
   // Keep strokes while turning the pages. A new visit starts with clean paper.
   const paintings=new Map();
   const duration=()=>index===0?6800:index>6?4800:3700;
@@ -98,6 +109,7 @@ export function openBook(nib,after) {
   function draw(f){
     progress=clamp(f);
     art.frame(progress);
+    flourish?.draw((progress-.62)/.38);
     ui.time.value=Math.round(progress*1000);
     const pos=Math.round(progress*100)+'%';
     ui.time.setAttribute('aria-valuetext',pos);
@@ -118,6 +130,8 @@ export function openBook(nib,after) {
   }
   function mode(){
     pause();
+    flourish?.remove();
+    flourish=null;
     ui.watch.hidden=manual;
     ui.hand.hidden=!manual;
     ui.mode.innerHTML=manual?sign('play')+' Watch':nib+' Paint by hand';
@@ -138,6 +152,7 @@ export function openBook(nib,after) {
       art.detach?.();
       art.detach=null;
       ui.clear.onclick=ui.undo.onclick=null;
+      flourish=finishingStroke(art.canvas,subjects[index][0],ui.route,()=>progress===1&&!clock);
       draw(0);
       play();
     }
@@ -153,7 +168,9 @@ export function openBook(nib,after) {
     ui.clear.onclick=ui.undo.onclick=null;
     art=null;
     index=(i+subjects.length)%subjects.length;
-    const [key,title]=subjects[index];
+    const [key,title,caption,destination]=subjects[index];
+    ui.route.href=new URL(destination,project);
+    ui.route.firstElementChild.textContent=caption;
     history.replaceState(history.state,'',url(key));
     ui.title.textContent=title;
     ui.count.textContent=pad(index+1)+' / '+subjects.length;
@@ -162,6 +179,7 @@ export function openBook(nib,after) {
     busy(true);
     const sketch=document.createElement('i');
     sketch.style.cssText=thumb(index);
+    flourish?.remove();flourish=null;
     ui.stage.replaceChildren(sketch);
     try{
       const width=Math.min(index===0?1320:index<=6?660:1050,clampSize());
@@ -189,6 +207,7 @@ export function openBook(nib,after) {
   let reel;
   ui.film.onclick=()=>{
     pause();
+    if(progress===1)flourish?.draw(1);
     reel=showFilm();
   };
   el.addEventListener('keydown',e=>{
@@ -204,6 +223,7 @@ export function openBook(nib,after) {
     reel?.close();
     art?.detach?.();art=null;
     ui.undo.onclick=ui.clear.onclick=null;
+    flourish?.remove();flourish=null;
     paintings.clear();
     ui.stage.replaceChildren();
     el.close();
@@ -405,4 +425,101 @@ function showFilm(){
   video.src=new URL('in-ink.mp4',import.meta.url);
   video.play().catch(()=>{ /* Native controls remain available. */ });
   return cinema;
+}
+
+// Paths are in the coordinates of each illustration, independent of screen
+// density. The light is a separate layer so a saved print keeps its true inks.
+const gilding={
+  backwaters:[960,
+    'M216 228 C155 248 159 277 205 301 S90 338 149 406',
+    'M291 602 Q347 570 371 451 Q425 446 506 377 Q609 574 713 404 Q771 362 758 279',
+    'M702 492 V466 L731 437 H755 L783 406 H809 L830 384 V373'],
+  reading:[320,
+    'M48 107 L81 188 Q133 169 184 176 Q219 161 296 161',
+    'M150 83 Q182 152 207 180 L210 210',
+    'M45 214 Q166 244 210 260 L269 227'],
+  mentoring:[320,
+    'M73 272 L102 211 Q144 196 170 205 Q198 189 227 189',
+    'M175 236 L194 210 L184 222 L205 218 L194 235 L176 234',
+    'M180 251 Q197 218 211 257 M180 251 L208 253'],
+  vegetables:[320,
+    'M95 120 C135 20 248 19 246 185',
+    'M51 181 Q130 256 262 165',
+    'M96 242 C186 271 218 235 253 224'],
+  succulents:[320,
+    'M172 102 C131 77 182 56 192 89 S127 125 127 95 C126 35 225 52 220 115 Q209 178 120 136',
+    'M75 103 Q92 152 131 142 Q150 165 195 159 Q235 156 263 118',
+    'M82 206 Q126 244 166 227 Q198 250 241 215'],
+  music:[320,
+    'M33 224 L47 198 L83 177 L237 47',
+    'M42 229 L52 201 L88 183 L245 50',
+    'M37 105 Q52 66 86 80 T149 60 Q191 25 203 29'],
+  dance:[320,
+    ...[[46,155],[68,154],[89,151],[111,146],[140,193],[165,201],[188,206],[212,208]].map(([x,y])=>
+      'M'+x+' '+(y-9)+'a9 9 0 1 1-1 0')],
+  scope:[480,
+    'M398 219 C399 239 366 201 355 217 C355 243 248 209 235 218 Q213 215 188 177',
+    'M146 117 Q153 87 159 117 T172 117 T185 117 T198 117 T211 117 T224 117 T237 117'],
+  harvest:[480,
+    'M56 76 Q95 49 135 82 C166 47 229 43 220 91 L216 102 Q236 120 216 160 Q199 129 216 102',
+    'M319 217 L324 168 L281 143 L251 138 L235 131',
+    'M260 145 L254 155 L233 149'],
+  lab:[480,
+    'M134 178 C185 142 191 210 284 221 C344 233 266 274 237 231',
+    'M219 207 L236 206 L242 214 L224 217 Z',
+    'M302 207 Q291 167 287 205 L312 206 Q313 167 323 204'],
+  verandah:[480,
+    'M51 62 L65 59 Q113 172 140 213',
+    'M298 211 Q273 219 267 196 Q309 215 298 182 Q289 201 315 206 Q304 219 295 201',
+    'M396 169 Q412 168 405 196 Q412 223 399 249 L390 266']
+};
+function finishingStroke(canvas,key,link,isComplete){
+  const [width,...paths]=gilding[key];
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 '+width+' '+(width===960?640:320));
+  svg.setAttribute('aria-hidden','true');
+  svg.classList.add('ink-glints');
+  svg.style.maxWidth=canvas.width+'px';
+  svg.style.maxHeight=canvas.height+'px';
+  const lines=paths.map(d=>{
+    const line=document.createElementNS(svg.namespaceURI,'path');
+    line.setAttribute('d',d);
+    line.setAttribute('pathLength','1');
+    svg.append(line);
+    return line;
+  });
+  canvas.after(svg);
+  let frame=0;
+  const overlap=key==='dance' ? .76 : .48;
+  function light(t){
+    const visible=t>0&&t<1;
+    if(!visible){
+      if(svg.style.display!=='none')svg.style.display='none';
+      return;
+    }
+    if(svg.style.display)svg.style.display='';
+    for(const [i,line] of lines.entries()){
+      const u=clamp((t-overlap*i/(lines.length-1))/(1-overlap));
+      line.style.opacity=String(Math.sin(Math.PI*u));
+      line.style.strokeDashoffset=String(.42-1.42*u);
+    }
+  }
+  function repeat(){
+    if(!isComplete()||frame)return;
+    const start=performance.now();
+    function run(now){
+      const phase=(now-start)/1320;
+      light(phase);
+      frame=phase<1?requestAnimationFrame(run):0;
+    }
+    frame=requestAnimationFrame(run);
+  }
+  const events=new AbortController();
+  for(const [node,event] of [[canvas,'pointerdown'],[link,'pointerenter'],[link,'focus']]){
+    node.addEventListener(event,repeat,{signal:events.signal});
+  }
+  return {
+    draw(t){cancelAnimationFrame(frame);frame=0;light(t)},
+    remove(){events.abort();cancelAnimationFrame(frame);svg.remove()}
+  };
 }

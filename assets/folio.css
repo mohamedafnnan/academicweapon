@@ -359,3 +359,20 @@ html:has(#ink-book[open]){overflow:hidden}
  #ink-book [data-id=film] span{display:inline}
  #ink-book [data-id=film]{padding-right:10px}
 }
+
+/* Each link has a single vibrating string and a handwritten swara. */
+#nav a .pluckedLine{position:absolute;pointer-events:none;left:0;width:100%;bottom:-8px;height:24px;color:#ac5c1e;opacity:0;transition:opacity .23s}
+#nav a[data-swara]::before{content:attr(data-swara);position:absolute;pointer-events:none;left:50%;bottom:-17px;translate:-50% -5px;rotate:-6deg;font:400 22px/1 var(--script);color:var(--russet);opacity:0;transition:opacity .23s,translate .35s}
+#nav a.ringing .pluckedLine,#nav a.ringing::before{opacity:1;transition-duration:.11s}
+#nav a.ringing::before{translate:-50% 0}
+#nav a.ringing[aria-current]::after{opacity:0}
+#nav.open a[data-swara]::before{left:auto;right:4px;bottom:10px;translate:0 0}
+.studio-page #nav a[data-swara]::before,.studio-page #nav a .pluckedLine{color:#f6bb63}
+body:not(.studio-page) header #audio[aria-pressed=true] .equalizer i{color:var(--russet)}
+#nav .menuStrings{display:none}
+@media(max-width:960px){
+ #nav.open.tuned .menuStrings{display:block;grid-column:1/-1;text-align:center;max-width:420px;width:100%;margin:0 auto}
+ #nav .menuStrings div{display:grid;grid-template-columns:repeat(7,1fr);background:repeating-linear-gradient(transparent 0 5px,#ba843980 5px 6px) center/100% 31px no-repeat;touch-action:pan-y}
+ #nav .menuStrings button{font:400 26px/1 var(--script);min-height:46px;padding:0;background:radial-gradient(closest-side,var(--ivory) 70%,transparent);color:var(--russet);touch-action:pan-y}
+ #nav .menuStrings a{display:inline-block;font:480 16px/1.2 var(--sans);padding:8px 0}
+}

@@ -1,0 +1,48 @@
+/* The figure numbers match the marks on the far end of the ECG film. */
+#more .printIndex .sectionhead{align-items:baseline;margin-bottom:clamp(22px,2vw,36px)}
+#more .sectionhead a{font:510 clamp(16px,1.35vw,23px)/1.24 var(--sans);text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
+#more .sectionhead h2{font-size:clamp(37px,4.8vw,79px)}
+#more .inkIndex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(30px,4vw,75px) clamp(20px,3.2vw,52px);padding-block:26px}
+#more .printEntry{color:var(--pine);padding:0;min-width:0;align-content:start;align-items:start;gap:clamp(12px,1.35vw,19px)}
+#more .printEntry .cut,.citationFigure,.inkIndex .cut,#readerPlate{mix-blend-mode:multiply}
+#more .printEntry h3{font:500 clamp(22px,1.91vw,33px)/1.1 var(--serif);letter-spacing:-.025em;margin:6px 0 0;text-wrap:balance}
+#more .printEntry span{color:var(--russet);font:490 clamp(15px,1.1vw,18px)/1 var(--sans);white-space:pre}
+#more .printEntry.largePrint{grid-column:span 2;grid-row:span 2;text-align:center;align-content:center;gap:clamp(16px,1.7vw,34px)}
+#more .largePrint h3{font-size:clamp(34px,3.45vw,60px);letter-spacing:-.036em}
+#more .largePrint p{font:430 clamp(17px,1.42vw,23px)/1.35 var(--sans);text-wrap:balance;max-width:36ch;margin:.4em auto 0}
+#more .printEntry:is(:hover,:focus-visible) h3{color:var(--russet);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+#more .inkIndex svg,#readerPlate svg,.citationFigure svg{display:block}
+.marginPen text{font:400 48px/1 var(--script);letter-spacing:0}
+#main .paperpage[data-paper] h1{font:500 clamp(31px,3.7vw,60px)/1.08 var(--serif);letter-spacing:-.025em;overflow-wrap:anywhere;text-wrap:pretty}
+#reader{background:var(--ivory) url(paper.png);--sub:#3f5248}
+#readerTitle,#readerHeading{font:500 clamp(30px,2.7vw,45px)/1.09 var(--serif);letter-spacing:-.023em}
+#readerTitle{margin-top:9px}
+#readerList button span:last-child{font:500 clamp(22px,1.9vw,32px)/1.11 var(--serif);letter-spacing:-.02em}
+#readerTopic{color:var(--russet);font-size:16px;margin-top:15px}
+#readerPlate{max-width:min(100%,60vh);margin:auto}
+#reader .studyRoute{display:flex;align-items:center;justify-content:center;min-height:44px;font:490 17px/1.25 var(--sans);gap:10px;text-underline-offset:.21em;text-decoration-thickness:1px;color:var(--pine);width:fit-content;margin:10px auto 0}
+#reader .studyRoute:hover{color:var(--russet)}
+#reader .studyRoute svg{flex:none;transition:transform .2s}
+#reader .studyRoute:is(:hover,:focus-visible) svg{transform:translateX(3px)}
+#reader .studyRoute i{width:57px;flex-shrink:0;aspect-ratio:1;background:url(objects.webp) 0 0 / 300% 200% no-repeat;mix-blend-mode:multiply;filter:brightness(1.06)}
+@media(max-width:980px){
+ #more .inkIndex{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 6vw;padding-top:9px}
+ #more .largePrint .cut{width:min(100%,490px);margin:auto}
+ #more .printEntry.largePrint{grid-row:span 1}
+ #more .printEntry:nth-child(6),#more .printEntry:nth-child(16){grid-column:span 2;display:flex;align-items:center;gap:6vw}
+ #more .printEntry:is(:nth-child(6),:nth-child(16)) .cut{flex:0 0 calc(50% - 3vw)}
+}
+@media(max-width:760px){
+ #readerTitle{font-size:clamp(25px,6.9vw,38px)}
+ #readerList button span:last-child{font-size:21px}
+ #readerPlate{width:min(100%,42dvh,425px)}
+ #reader .studyRoute{font-size:16px;margin:-12px auto 12px}
+ #reader .studyRoute i{width:46px}
+ #more .inkIndex{gap:33px 4vw}
+ #more .printEntry h3{font-size:clamp(20px,4.7vw,29px)}
+ #more .largePrint h3{font-size:clamp(31px,8vw,44px)}
+ #more .sectionhead h2{font-size:clamp(33px,9vw,57px)}
+ #more .printEntry:is(:nth-child(6),:nth-child(16)) .cut{flex-basis:calc(50% - 2vw)}
+ #more .printEntry:is(:nth-child(6),:nth-child(16)){gap:4vw}
+}
+@media(max-height:490px){#readerPlate{max-width:330px;width:min(100%,68vh)}}

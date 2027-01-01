@@ -26,14 +26,35 @@ if(tabs){
    item.innerHTML=plate(item.dataset.study);
    const btn=document.createElement('button');
    btn.textContent=['Leaf','Heart','Voice'][i];
-   btn.onclick=()=>pick(i);
+   btn.onclick=()=>{
+     pick(i);
+     history.replaceState(history.state,'','#'+papers[i].id);
+   };
    tabs.append(btn);
  }
  tabs.hidden=false;
- pick(0);
+ const follow=()=>{
+   const i=papers.findIndex(p=>'#'+p.id===location.hash);
+   pick(Math.max(0,i));
+   if(i!==-1)tabs.scrollIntoView({block:'center',behavior:'instant'});
+ };
+ follow();
+ addEventListener('hashchange',follow);
 }
 const first=document.querySelector('.question');
-if(first)first.open=true;
+if(first){
+ const questions=[...document.querySelectorAll('.question')];
+ function openQuestion(){
+  const selected=questions.find(q=>'#'+q.id===location.hash);
+  (selected||first).open=true;
+  if(selected)selected.scrollIntoView({block:'center',behavior:'instant'});
+ }
+ openQuestion();
+ addEventListener('hashchange',openQuestion);
+ for(const q of questions)q.addEventListener('click',e=>{
+   if(e.target.closest('summary'))history.replaceState(history.state,'',q.open?location.pathname:'#'+q.id);
+ });
+}
 
 const front=document.querySelector('.frontArt');
 if(front){

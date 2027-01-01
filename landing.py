@@ -1,5 +1,6 @@
 from driftpage import reel
 from interests import cover
+from fieldbook import fieldbook
 from project import project_url
 """Build route metadata and an accessible, link-first landing page."""
 from pathlib import Path
@@ -24,7 +25,7 @@ def landing(works,icon,link,root,out):
     assert [r['year']for r in records]==sorted(r['year']for r in records)
     (out/'assets/journey.json').write_text(json.dumps(records,ensure_ascii=False))
     items=''.join(f'<a href="/publications/{p["slug"]}/" data-reader="{18-i}" class="printEntry"><div class="cut" data-figure="{p["id"]}"></div><div><h3>{escape(p["chapter"])}</h3><span>{p["year"]}</span></div></a>' for i,p in enumerate(reversed(records)))
-    return f'''{cover(icon)}<div id="descent"><section id="horizon" class="etching" aria-label="Interactive ECG study">
+    return f'''{cover(icon)}{fieldbook(icon)}<div id="descent"><section id="horizon" class="etching" aria-label="Interactive ECG study">
 <div class="opening shell">
 <div class="identity">
 <p class="studyLabel">Signal lab</p>

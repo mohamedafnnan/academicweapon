@@ -64,12 +64,21 @@ def output(slug,title,desc,body,ld=None):
         canonical = PUBLIC_URL + (slug+'/' if slug else '')
         permalinks.append(canonical)
         metadata = f'<link rel="canonical" href="{canonical}"><meta property="og:url" content="{canonical}">'
+    illustrated=active in ('','interests','research','projects','teaching','about')
+    insert=''
+    if illustrated:
+        insert+='<link rel="stylesheet" href="/assets/ink-connections.css">'
+    if active in ('','publications'):
+        insert+='<link rel="stylesheet" href="/assets/fieldnotes.css"><script type="module" src="/assets/fieldnotes.js"></script>'
+        insert+='<link rel="stylesheet" href="/assets/paper-garden.css"><link rel="stylesheet" href="/assets/mentor.css"><script type="module" src="/assets/mentor.js"></script>'
+    if not slug:
+        insert+='<link rel="stylesheet" href="/assets/river.css"><script type="module" src="/assets/river.js"></script>'
     page=f'''<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(unique)}</title>{extra}
 <meta name="description" content="{esc(desc)}">{metadata}<meta name="theme-color" content="#fcf6ea">
 <meta property="og:title" content="{esc(unique)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="{PUBLIC_URL}assets/rhythm.webp">
 <link rel="icon" href="/assets/monogram.svg" type="image/svg+xml"><link rel="preload" as="font" crossorigin href="/assets/anek.woff2">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/atlas.css">{custom}<link rel="stylesheet" href="/assets/journal.css"><link rel="stylesheet" href="/assets/edition.css"><link rel="stylesheet" href="/assets/bench.css"><link rel="stylesheet" href="/assets/reader.css"><link rel="stylesheet" href="/assets/folio.css"><script type="module" src="/assets/folio.js"></script><script type="module" src="/assets/atlas.js"></script><script type="application/ld+json">{schema}</script><script defer src="/assets/site.js"></script></head>
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/atlas.css">{custom}<link rel="stylesheet" href="/assets/journal.css"><link rel="stylesheet" href="/assets/edition.css"><link rel="stylesheet" href="/assets/bench.css"><link rel="stylesheet" href="/assets/reader.css"><link rel="stylesheet" href="/assets/folio.css">{insert}<script type="module" src="/assets/folio.js"></script><script type="module" src="/assets/atlas.js"></script><script type="application/ld+json">{schema}</script><script defer src="/assets/site.js"></script></head>
 <body class="{"studio-page" if active=="particles" else active or "home"}"><a class="skip" href="#main">Skip to content</a>
 <header><div class="shell head">{brand()}<nav aria-label="Primary" id="nav">{navitems}</nav>
 <div class="tools"><button hidden id="audio" aria-pressed="false" aria-label="Sound off"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>

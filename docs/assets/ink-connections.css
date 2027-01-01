@@ -1,0 +1,27 @@
+/* A caption belongs to the plate. Keep it clear of the drawing and the scrubber. */
+#ink-book .ink-footnote{
+  text-align:center;min-height:40px;display:grid;place-items:center;
+  margin:-6px auto clamp(5px,1.2vh,16px);
+}
+#ink-book .ink-footnote [data-id=status]{
+  position:static;transform:none;max-width:100%;padding:0;
+  font-size:clamp(15px,1.4vw,18px);background:none
+}
+#ink-book [data-id=status]:not(:empty)+[data-id=route]{display:none}
+#ink-book [data-id=route]{
+  display:inline-flex;justify-content:center;align-items:center;gap:8px;
+  color:var(--russet);font:490 clamp(16px,1.28vw,20px)/1.15 var(--sans);
+  min-height:40px;text-decoration:none;text-wrap:balance
+}
+#ink-book [data-id=route] .icon{width:.95em;height:.95em;transition:transform .25s}
+#ink-book [data-id=route]:is(:hover,:focus-visible) .icon{transform:translate(2px,-2px)}
+#ink-book [data-id=route]:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:.23em}
+.ink-stage .ink-glints{position:absolute;inset:0;width:100%;height:100%;margin:auto;pointer-events:none}
+.ink-glints path{stroke:#fff9bd;stroke-width:1.9;stroke-dasharray:.42 1;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 0 2px #ffb012)}
+@media(max-height:665px){
+ #ink-book .ink-footnote{margin:0 auto 2px;min-height:32px}
+ #ink-book [data-id=route]{font-size:15px;min-height:32px}
+}
+
+#ink-book :focus-visible{outline-color:var(--russet)}
+#ink-cinema :focus-visible{outline-color:var(--ivory)}
