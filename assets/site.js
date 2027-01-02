@@ -14,7 +14,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('header'))toggle(fals
 if($('#filters')){
  const fields=['q','area','kind','year'].map(k=>$('#'+k)), records=all('[data-row]');
  const clean=s=>s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
- const index=records.map(r=>clean(r.textContent+' '+r.dataset.venue+' '+r.dataset.doi+' '+$('#area').options[Number(r.dataset.area)+1].textContent));
+ const index=records.map(r=>clean(r.querySelector('.paperInfo').textContent+' '+r.dataset.venue+' '+r.dataset.doi+' '+$('#area').options[Number(r.dataset.area)+1].textContent));
  function filter(write=true){
    const [q,area,kind,year]=fields.map(f=>f.value);
    let count=0;

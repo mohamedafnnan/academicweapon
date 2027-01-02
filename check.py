@@ -12,6 +12,7 @@ class Inspect(HTMLParser):
         super().__init__()
         self.ids=set()
         self.urls=[]
+        self.readers=[]
         self.h1=0
         self.feed(path.read_text())
         assert self.h1==1,path
@@ -20,6 +21,8 @@ class Inspect(HTMLParser):
         if 'id' in d:
             assert d['id'] not in self.ids,d['id']
             self.ids.add(d['id'])
+        if 'data-reader' in d:
+            self.readers.append((int(d['data-reader']),d.get('href')))
         if tag=='h1':self.h1+=1
         if 'data-links' in d:self.urls.extend(d['data-links'].split())
         for attr in ('href','src','data-src'):
@@ -58,7 +61,20 @@ from xml.etree import ElementTree
 assert (site/'.nojekyll').exists() and not (site/'CNAME').exists()
 locations={n.text for n in ElementTree.parse(site/'sitemap.xml').iterfind('.//{*}loc')}
 assert locations=={PUBLIC_URL+p.relative_to(site).as_posix().removesuffix('index.html') for p in pages if p.name=='index.html'}
-for study in json.loads((site/'assets/journey.json').read_text()):
+# The illustrated reader numbers papers oldest first. The archive lists
+# them in reverse and each summary must still point to its own citation.
+studies=json.loads((site/'assets/journey.json').read_text())
+summaries=json.loads((root/'content/destinations.json').read_text())
+from html import escape
+for document, page in pages.items():
+    for number, href in page.readers:
+        assert 0 <= number < len(studies), (document,number)
+        slug=studies[number]['slug']
+        assert href in (f'{PREFIX}?paper={slug}', f'{PREFIX}publications/{slug}/'), (document,number,href)
+for study in studies:
+    path=site/'publications'/study['slug']/'index.html'
+    assert escape(summaries[study['id']][1]) in path.read_text(),path
+    assert len(pages[path].readers)==1,path
     route=urlsplit(study['experiment'][1])
     assert route.path.startswith(PREFIX)
     target=site/route.path.removeprefix(PREFIX)/'index.html'

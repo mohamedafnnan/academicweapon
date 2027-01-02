@@ -1,5 +1,5 @@
-// Research and project plates show synthetic signals. The archive uses its real publication rows.
-const {PI,cos,sin,exp}=Math;
+// The three research plates illustrate synthetic signals and terrain.
+const {cos,sin,exp}=Math;
 const clamp=n=>Math.max(0,Math.min(1,n));
 const $$=s=>Array.from(document.querySelectorAll(s));
 function decoration(parent,tag,cls){
@@ -19,7 +19,7 @@ function flare(g,x,y,c,r){
  g.globalAlpha=.78;g.fillStyle=fill;g.fillRect(x-r,y-r,r*2,r*2)
 }
 // The header traces and three chapter plates share a 600 × 320 coordinate space.
-const page=document.body.classList;
+
 function draw(g,mode,u){
  g.clearRect(0,0,600,320);
  g.globalCompositeOperation='lighter';
@@ -31,15 +31,7 @@ function draw(g,mode,u){
   }
   path(g,[scan,6,scan,315],blue,1,.25)
  }
- if(mode===-5){
-  for(let k=0;k<72;k++){
-   const x=38+7.4*k,h=(28+exp(-((k-34)**2)/350)*87)*(1+.55*cos(phase*3+k*.62))*.74;
-   const y=149+28*sin(phase*1.3+.126*k);
-   const c=k%7===0?coral:k%3===0?lilac:blue;
-   path(g,[x,y-h,x,y+h],c,2.3,.41+.3*cos(k*.29+phase));
-   if(k%3===0)flare(g,x,y-h,c,8)
-  }
- }else if(mode===2||mode===-2){
+ if(mode===2){
   // A moving band of light across a synthetic elevation grid.
   for(let j=0;j<42;j++){
    const points=[];
@@ -71,18 +63,17 @@ function draw(g,mode,u){
   }
  }else{
   // Two families of waves crossing to form a single signal.
-  const family=mode===0?lilac:coral;
   for(let j=0;j<52;j++){
    const a=j/51,group=a>.5?1:-1,line=(a%0.5)*2;
    const pts=[];let head=0;
    for(let k=0;k<=168;k++){
     const x=k/168,r=2*x-1;
     const twist=sin(7*x+phase*1.2+line*1.8);
-    const width=mode===0?Math.abs(r)*1.27:sin(PI*x);
+    const width=Math.abs(r)*1.27;
     const y=156+(16+73*width)*twist*group+31*cos(10*x-phase+line*1.4)+33*sin(5*x+line*3+phase)*width;
     pts.push(600*x,y);if(600*x<=scan)head=y
    }
-   const c=group>0?family:blue;
+   const c=group>0?lilac:blue;
    path(g,pts,c,1.15,.09+.28*(1-line));
    if(j%10===0)flare(g,scan,head,c,15)
   }
@@ -94,7 +85,6 @@ function mount(){
  const main=document.querySelector('main>.document');
  if(!main||window!==window.top||document.body.matches('.home,.studio-page,.embedded'))return;
  document.body.classList.add('with-traces');
- const intro=main.querySelector('.intro');
  const jobs=[];
  function animate(node,apply){
   jobs.push({node,apply,previous:-1})
@@ -104,17 +94,11 @@ function mount(){
   if(!g){canvas.remove();return}
   canvas.width=900;canvas.height=480;g.scale(1.5,1.5);
   el.classList.add('has-plate');
-  animate(el,(u,top,height,view)=>{
-   const v=mode<0?clamp((view*.45-top)/(height+view*.45)):u;
+  animate(el,v=>{
    draw(g,mode,v);
-   canvas.style.translate='0 '+((v-.25)*(mode<0?87:12)).toFixed(2)+'px'
+   canvas.style.translate='0 '+((v-.25)*12).toFixed(2)+'px'
   })
  }
- // The archive already charts publications by year and area. Keep prose and
- // individual citations free of unrelated figures.
- if(intro && page.contains('projects'))plate(intro,-2);
- if(intro && page.contains('research'))plate(intro,-1);
- if(intro && page.contains('lab'))plate(intro,-5);
  $$('.theme .art').forEach((el,i)=>plate(el,i));
  $$('.bench,.theme').forEach(el=>{
   el.classList.add('trace-item');
@@ -124,47 +108,7 @@ function mount(){
    el.style.setProperty('--trace',String(u))
   })
  });
- const archive=main.querySelector('.papers');
- const records=$$('[data-row]');
- let showArchive=null;
- if(archive&&records.length){
-  const rail=decoration(archive,'div','paper-progress');
-  archive.prepend(rail);
-  const date=decoration(rail,'span','paper-year');
-  const track=decoration(rail,'div','paper-track');
-  const counter=decoration(rail,'span','paper-count');
-  const dots=records.map(row=>decoration(track,'i','pt'+row.dataset.area));
-  let cached='';
-  showArchive=view=>{
-   let active=0;
-   // Bring the reading line to the final title even on tall screens where
-   // there isn't enough footer space to move that title up to mid-screen.
-   const remaining=document.documentElement.scrollHeight-scrollY-view;
-   const readingLine=view*.43+.57*view*clamp(1-remaining/(view*.44));
-   const shown=[];
-   records.forEach((row,i)=>{
-    if(row.hidden)return;
-    if(row.getBoundingClientRect().top<=readingLine)active=shown.length;
-    shown.push(i)
-   });
-   const signature=shown.join('.')+':'+active;
-   if(signature===cached)return;
-   cached=signature;
-   rail.hidden=!shown.length;
-   records.forEach((row,i)=>{
-    dots[i].hidden=row.hidden;
-    dots[i].classList.toggle('past',i<shown[active]);
-    dots[i].classList.toggle('here',i===shown[active]);
-    row.classList.toggle('at-paper',i===shown[active])
-   });
-   if(shown.length){
-    date.textContent=records[shown[active]].dataset.year;
-    counter.textContent=String(active+1).padStart(2,'0')+' / '+String(shown.length).padStart(2,'0')
-   }
-  };
-  new MutationObserver(schedule).observe(archive,{subtree:true,attributes:true,attributeFilter:['hidden']})
- }
- if(!showArchive&&!jobs.length)return;
+ if(!jobs.length)return;
  let frame=0;
  function update(){
   frame=0;
@@ -178,7 +122,6 @@ function mount(){
    if(u===job.previous)continue;
    job.previous=u;visible.push([job,u,top,height])
   }
-  if(showArchive)showArchive(view);
   for(const [job,u,top,height] of visible)job.apply(u,top,height,view)
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(update)}

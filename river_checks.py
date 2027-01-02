@@ -117,7 +117,7 @@ def visit(browser, mobile):
     scene(page, 'oscilloscope')
     assert wave() == accented
     status = '[data-site=oscilloscope] .datum'
-    assert '4 accented beats' in page.inner_text(status)
+    assert '4 of 8 beats accented' in page.inner_text(status)
     activate('.traceSwitch button:text-is("Grip")')
     grip = wave()
     assert '9.5 N' in page.inner_text(status) and grip != accented

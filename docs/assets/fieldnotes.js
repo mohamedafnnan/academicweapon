@@ -3,13 +3,13 @@
 import {collection} from './catalog.js';
 
 const notes={
- R036:['a hinged leg',80,173,  'What changes when a robot can walk and roll?'],
+ R036:['hinged leg',80,173,  'When is it easier to walk than to roll?'],
  R047:['fingertip',181,31],
  R033:['voice',112,243],
  R046:['the reply',210,184],
  R031:['eye region',230,127],
  R034:['slope sensor',303,178],
- R035:['leaf veins',145,125,  'Can a photograph help identify a diseased leaf?'],
+ R035:['leaf veins',145,125,  'Can a photograph reveal signs of disease?'],
  R041:['facial landmarks',233,98],
  R042:['adjacent lane',451,126],
  R032:['word sequence',121,118],
@@ -19,17 +19,17 @@ const notes={
  R021:['successive slices',300,54],
  R022:['tumour margin',199,100],
  R040:['probe',221,78],
- R044:['magnetic field',268,181,  'What cools when the magnetic field switches off?'],
+ R044:['magnetic field',268,181,  'How does a magnet help cool a room?'],
  R037:['wavelet',299,103],
  R039:['one heartbeat',277,54]
 };
 const descriptions={
- R036:'A hinged leg joins a wheel to the body of a walking robot.',
+ R036:'A hinged leg connects a wheel to the robot’s body.',
  R047:'A hand with dots at each joint, from the wrist to the fingertips, beside a phone.',
- R033:'Features from a face, a voice waveform and a third signal converge on one output.',
- R046:'A phone shows an incoming message and a reply. Arrows point in both directions.',
+ R033:'A face, a voice waveform and a third signal feed into a single output.',
+ R046:'Arrows beside a phone mark an incoming message and a reply.',
  R031:'Boxes around the eyes and mouth show regions used to analyse facial expressions.',
- R034:'Four sensors along a hillside relay signals to a receiver above a house at the foot of the slope.',
+ R034:'Four sensors on a hillside send readings to a receiver above a house at the foot of the slope.',
  R035:'A magnified patch beside the leaf veins shows a group of discoloured cells.',
  R041:'A mesh connects facial landmarks. Lines link points on the face to a column of numbers.',
  R042:'A car scans the adjacent lane. A second car is visible ahead in that lane.',
@@ -37,7 +37,7 @@ const descriptions={
  R043:'An obstacle lies in the path of a vehicle.',
  R038:'Samples from image grids separate into three clusters.',
  R045:'A virtual reality headset with a head strap and four sensors across the visor.',
- R021:'A sequence of cross sections shows the brain in successive slices.',
+ R021:'Cross sections show successive slices of the brain.',
  R022:'A highlighted contour traces a tumour margin on a brain scan.',
  R040:'A probe sends a fan of ultrasound beams into tissue. A graph enlarges one edge.',
  R044:'Magnetic field lines curve between the poles of a horseshoe magnet beside a grid of aligned arrows.',
@@ -45,13 +45,13 @@ const descriptions={
  R039:'Three heartbeats on an ECG trace. Guides align their peaks with the marks below.'
 };
 const studies={
- R036:['mentoring/#harvesting',1,'Test a harvesting robot'],
- R034:['mentoring/#landslide',1,'Design a landslide warning'],
- R035:['reading/#leaf',0,'Read about leaf identification'],
- R046:['mentoring/#communication',1,'Design a communication aid'],
- R039:['reading/#heart',0,'Read about heartbeats'],
- R033:['reading/#voice',0,'Read about images and voice'],
- R032:['music/',4,'Try seven pitches']
+ R036:['mentoring/#harvesting',1,'The harvester’s grip'],
+ R034:['mentoring/#landslide',1,'When to sound the alarm'],
+ R035:['reading/#leaf',0,'Matching a leaf to a photograph'],
+ R046:['mentoring/#communication',1,'Correcting a gesture in Geslator'],
+ R039:['reading/#heart',0,'Preserving the shape of an ECG'],
+ R033:['reading/#voice',0,'Weighing words against tone'],
+ R032:['music/',4,'Play the seven notes']
 };
 const svgNS='http://www.w3.org/2000/svg';
 function node(tag,attributes){

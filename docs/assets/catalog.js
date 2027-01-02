@@ -9,6 +9,6 @@ if(article){
  const image=document.createElement('figure');
  image.className='citationFigure';
  image.innerHTML=plate(article.dataset.paper);
- article.querySelector('.twocol>div').prepend(image);
+ article.querySelector('.plateLink').prepend(image);
 }
 for(const el of document.querySelectorAll('[data-figure]'))el.innerHTML=plate(el.dataset.figure);

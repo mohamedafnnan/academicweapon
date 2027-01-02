@@ -21,7 +21,7 @@ showPattern();
 addEventListener('pageshow',e=>{
  if(e.persisted){mask=getAccents();showPattern();changes()}
 });
-const labels=['Eight beats in a cycle','Grip force on a gourd','Voltage across a sensor','A trace on the screen'];
+const labels=['Interests',...stops.map(a=>a.textContent),'ECG recorder'];
 const buttonPath=perform.querySelector('path'),playSign=buttonPath.getAttribute('d');
 let page=-1,active=false,request=0,previous=-1,position=0,nextUpdate=0,settle;
 let load=4,input=0,music,begin=null,ink=false;
@@ -59,7 +59,7 @@ function changes(){
   const trace=path(233,t=>(t?'L':'M')+(2+88*t).toFixed(2)+' '+(38-wave(input,t)*26).toFixed(2));
   for(const p of [green,switchPath])p.setAttribute('d',trace);
   get('#paperTrace').setAttribute('d',path(220,t=>(t?'L':'M')+(103+99*t).toFixed(1)+' '+(243+21*t-9*wave(input,t)).toFixed(1)));
-  lines[3].textContent=[mask.filter(Boolean).length+' accented beats out of eight','Peak force of '+load+' N','Simulated heartbeat at 72 bpm'][input];
+  lines[3].textContent=[mask.filter(Boolean).length+' of 8 beats accented','Peak force of '+load+' N','Simulated heartbeat at 72 bpm'][input];
 }
 function grip(value) {
   load=Number(value);
@@ -68,7 +68,7 @@ function grip(value) {
     s.nextElementSibling.value=load+' N';
   }
   const volts=(load*.5).toFixed(2);
-  lines[2].textContent='Simulated output   ·   '+volts+' V';
+  lines[2].textContent='Simulated output of '+volts+' V';
   get('.volts').textContent=volts+' V';
   get('.lcd').textContent=volts;
   get('.pointerArm').setAttribute('transform','rotate('+(-66+13.2*load)+')');
@@ -197,9 +197,10 @@ function turn(next) {
      section.removeAttribute('aria-current');
    }
  }
- get('.legendText').textContent=labels[page];
- get('#upstream').setAttribute('aria-label',page?'Previous scene':'Back to interests');
- get('#downstream').setAttribute('aria-label',page===3?'Continue to the ECG recorder':'Next scene');
+ for(const [button,name] of [[get('#upstream'),labels[page]],[get('#downstream'),labels[page+2]]]){
+   button.querySelector('span').textContent=name;
+   button.setAttribute('aria-label',name);
+ }
  changes();
 }
 function progress(t){
@@ -305,7 +306,7 @@ function live(t){
    get('.led').style.opacity=.4+.55*Math.abs(wave(input,u));
  }
  birds.setAttribute('transform','translate('+(350+880*((t/52000)%1))+' '+(30+10*Math.sin(t/1150))+')');
- boat.setAttribute('transform','translate('+(224-95*clamp(position/3)-20*Math.cos(t*.0004))+' '+(127+Math.cos(t*.0016)*1.2)+')');
+ boat.setAttribute('transform','translate('+(122+176*clamp(position/3)-12*Math.cos(t*.0004))+' '+(127+Math.cos(t*.0016)*1.2)+')');
  flash.style.strokeDashoffset=-(t/7100%1);
  wake();
 }

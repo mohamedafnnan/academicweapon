@@ -13,10 +13,10 @@ def impression(index,year):
 
 def reel(works,icon):
     stops=[
-    ('pulse','ECG','ECG compression','Beenu Riju, Sreevidya P and K. Smitha compared two ways to compress ECG recordings using wavelets.',0,'Adjust a filter','/research/#signal','Simulated ECG at 72 beats per minute'),
-    ('cortex','MRI','Tumour margins','Where a tumour meets healthy tissue, the boundary can be hard to see. The team used a support vector machine to trace it on brain MRI scans.',4,'Rotate the brain','/particles/?mode=1','Reference brain model with a simulated scan'),
-    ('voices','Face and voice','Face and voice','A speaker’s tone can change the meaning of a sentence. Sreevidya and her colleagues describe how a model weighs speech, text and facial cues.',16,'Mix two signals','/lab/#combine','Generic face model with synthetic waveforms'),
-    ('terrain','Rover','Wheels and legs','Alen Gigi Joseph and Sreevidya P replaced the middle pair of legs in a six-legged design with wheels. Their robot can walk or roll.',18,'Drive the rover','/lab/#terrain','The six-wheel rover shown here is a separate teaching model.'),
+    ('pulse','ECG','ECG compression','Beenu Riju, K. Smitha and I compared two ways to compress an ECG. One test is to lay the reconstructed trace over the original and check the peaks.',0,'Adjust a filter','/research/#signal','Simulated ECG at 72 beats per minute'),
+    ('cortex','MRI','Tumour margins','A faint boundary can be hard to trace on a brain MRI. We used a support vector machine to distinguish tumour tissue from its surroundings.',4,'Rotate the model','/particles/?mode=1','Reference brain model with a simulated scan'),
+    ('voices','Face and voice','Face and voice','A speaker can smile even as their voice falters. We studied how a model weighs the expression on a face against the tone and words it hears.',16,'Mix two signals','/lab/#combine','Generic face model with synthetic waveforms'),
+    ('terrain','Rover','Wheels and legs','What happens when a wheeled robot meets a step? Alen Gigi Joseph and I worked on a design that can switch between walking and rolling.',18,'Drive the rover','/lab/#terrain','The animation shows a separate six-wheel teaching model.'),
     ('papers','Papers','Illustrated papers',works[-1]['intro'],None,'All publications','/publications/','19 illustrated papers')]
     links='';chapters='';marks=''
     for i,(slug,name,title,desc,idx,act,href,tag) in enumerate(stops):
@@ -44,6 +44,6 @@ def reel(works,icon):
 <button class="cinema" id="replay" aria-pressed="false">{icon("play")}<span>Play film</span><b>24 s</b></button><div class="switches"><button id="score" aria-label="Sound off" aria-pressed="false" hidden>{icon("soundwave")}<span>Sound off</span></button><button id="hold" aria-label="Pause animation">{icon("pause")}</button>
 <a href="#more" id="passage">Paper index {icon("down")}</a></div></div>
 <div class="storyText shell">{chapters}</div>
-<div class="rail shell" hidden><div class="trackLine"><div></div></div><nav class="waypoints" aria-label="Signal chapters">{links}</nav>
+<div class="rail shell" hidden><div class="trackLine"><div></div></div><nav class="waypoints" aria-label="Research chapters">{links}</nav>
 <div class="stepper"><button type="button" aria-label="Previous chapter" id="rise">{icon('down')}</button><button type="button" aria-label="Next chapter" id="sink">{icon('down')}</button></div></div>
 </div></section>'''

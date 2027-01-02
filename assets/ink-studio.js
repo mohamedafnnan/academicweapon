@@ -3,16 +3,16 @@ import {paint} from './ink-engine.js';
 const project=new URL('../',import.meta.url);
 const subjects=[
   ['backwaters','By the backwaters','Sreevidya’s work at FISAT','about/#career'],
-  ['reading','An open book','Explore three papers','interests/reading/'],
-  ['mentoring','A shared notebook','Try a design review','interests/mentoring/'],
+  ['reading','An open book','Reading notes','interests/reading/'],
+  ['mentoring','A shared notebook','Student design questions','interests/mentoring/'],
   ['vegetables','From the garden','Grow a bitter gourd','interests/vegetables/'],
-  ['succulents','A spiral of leaves','Change the spiral of a rosette','interests/succulents/'],
+  ['succulents','A spiral of leaves','Adjust the leaf angle','interests/succulents/'],
   ['music','The veena','Play seven notes','interests/music/'],
   ['dance','Ankle bells','Keep an eight-beat cycle','interests/dance/'],
   ['scope','An oscilloscope trace','Draw a wave and hear it','lab/#sound'],
-  ['harvest','Beneath the trellis','See the harvester registration','projects/#intellectual-property'],
-  ['lab','At the workbench','Explore student projects','projects/#student-work'],
-  ['verandah','On the verandah','Read the paper on leaf recognition','publications/leaf-recognition/']
+  ['harvest','Beneath the trellis','Harvester design registration','projects/#intellectual-property'],
+  ['lab','At the workbench','Student projects at FISAT','projects/#student-work'],
+  ['verandah','On the verandah','Play the ankle bells','#verandah']
 ];
 const signs={
   open:'M5 19 19 5M6 5h13v13',left:'M22 12H2m9-9-9 9 9 9',right:'M2 12h20m-9-9 9 9-9 9',

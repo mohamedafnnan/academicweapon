@@ -18,7 +18,6 @@
   & h3{font-weight:565;letter-spacing:-.018em;line-height:1.14}
   & .intro h1{margin-top:.19em;font-size:clamp(52px,7.5vw,111px)}
   & .intro p{font-size:clamp(17px,1.48vw,22px);line-height:1.5;text-wrap:pretty}
-  & .intro.has-plate p{width:min(57%,58ch)}
   & :is(.eyebrow,.category){
    color:var(--oxide);font-size:15px;font-weight:505;letter-spacing:0
   }
@@ -48,7 +47,6 @@
 
   /* Draw the animated figures in the same ink as the opening plate. */
   & .trace-plate{filter:brightness(0) invert(23%) sepia(91%) saturate(2199%) hue-rotate(352deg) brightness(90%);mix-blend-mode:multiply}
-  & .intro>.trace-plate{top:50%;transform:translateY(-50%);max-height:135%;object-fit:contain}
   & .theme .art{background:none;border-radius:0}
   & .theme .art img{filter:grayscale(1) contrast(1.3);mix-blend-mode:multiply}
   & .theme .number{color:var(--oxide);font:500 13px/1 var(--face);top:8px;left:0}
@@ -57,7 +55,7 @@
   & .references .icon{color:var(--oxide)}
   & .theme .trace-plate{mask-image:none}
 
-  /* Archive. Keep category colours consistent through the index and sticky reader. */
+  /* Publication types and year controls. */
   & .timeline{border:solid var(--line);border-width:1px 0;background:none;padding-inline:0}
   & .tags{color:var(--sub)}
   & .pt0{background:#00635c}
@@ -66,10 +64,7 @@
   & .years button{color:var(--ink)}
   & .years i{border-radius:0;height:9px}
   & .years button:is(:hover,[aria-pressed=true]){background:#dcebe7;color:var(--ink)}
-  & .paper-progress,& .paper-count{color:var(--ink)}
-  & .paper-track i{border-radius:0;box-shadow:none}
   & .paper .date{color:var(--ink)}
-  & .paper.at-paper .date{color:var(--oxide)}
   & .paper h3{font-size:clamp(23px,2.1vw,32px);line-height:1.14}
   & .paper .icon{transition:translate .2s}
   & .paper:hover .icon{translate:4px 0}
@@ -91,11 +86,7 @@
 
   @media(max-width:760px){
    & .intro h1{font-size:clamp(40px,11vw,68px)}
-   & .intro.has-plate p{width:100%}
    /* Keep the small moving figure in the margin as its phase changes. */
-   & .intro>.trace-plate{top:0;right:0;width:min(28vw,120px);height:56px;transform:none;translate:none!important;opacity:1;object-position:right center}
-   & .intro.has-plate .eyebrow{max-width:68%}
-   & .intro.has-plate h1{margin-top:0}
    & .anchorlinks{gap:0}
    & .theme .art.has-plate{max-height:168px}
    & .paperpage h1{font-size:clamp(32px,8.5vw,50px)}
@@ -122,12 +113,68 @@
   & .paperpage .twocol{margin-top:32px;padding-block:32px}
   & .paperpage .authors{margin-top:0}
   @media(min-width:970px){
-   & .intro:not(.has-plate):has(p){
+   & .document>.intro:not(.has-plate):has(p){
     display:grid;grid-template-columns:46% minmax(0,1fr);column-gap:5%;
     align-items:center;max-width:none;
    }
-   & .intro:not(.has-plate):has(p) h1{font-size:clamp(46px,4.8vw,76px);grid-column:1}
+   & .document>.intro:not(.has-plate):has(p) h1{font-size:clamp(46px,4.8vw,76px);grid-column:1}
    & .intro:not(.has-plate) p{grid-area:1 / 2 / 3 / 3;max-width:52ch;margin:0}
   }
  }
+}
+
+/* Academic pages. Keep the opening illustration and its links together. */
+.chapterHead{display:grid;grid-template-columns:minmax(0,1fr) 35%;align-items:center;gap:5%;padding-bottom:clamp(28px,3vw,52px)}
+#main .chapterHead .intro{margin-bottom:17px}
+#main .chapterHead .intro p{max-width:55ch;margin-top:12px;text-wrap:pretty}
+#main .chapterHead .anchorlinks{margin:0;gap:2px 24px;display:flex;flex-wrap:wrap}
+#main .chapterHead .anchorlinks a{font-size:16px;line-height:1.15;color:var(--russet);gap:4px}
+#main .chapterHead .anchorlinks svg{display:none}
+#main .chapterHead a:hover{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+#main .chapterHead .ink-passage{display:block;border:0;position:relative;justify-self:center;width:100%;max-width:420px}
+#main .chapterHead .vignette{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr 36px;gap:2px 5px;padding:0;border:0;font-size:17px;font-weight:480}
+#main .chapterHead .vignette span{width:100%;margin:0;grid-column:span 2}
+#main .chapterHead .vignette svg{display:none}
+#main .chapterHead .ink-invite{position:absolute;bottom:0;right:0;min-height:36px;justify-content:end;font-size:16px}
+#main .chapterHead .ink-invite svg{width:20px;height:20px}
+#main .chapterHead .ink-invite span{display:inline}
+#main .document :is(.demo>h2,.twocol h2,.sectionhead h2,.listing h2,.theme h2,.callout h2){font:500 clamp(32px,3vw,48px)/1.08 var(--serif);letter-spacing:-.023em}
+#main .document .entry h3{font-size:clamp(22px,1.77vw,30px);line-height:1.24;letter-spacing:-.01em}
+#main .entry .category{margin-bottom:4px}
+#main .document .theme .number{display:none}
+#main .document .references a{font-size:17px;line-height:1.45}
+#main .document .references svg{flex-shrink:0;width:16px}
+#main .document .callout{padding-inline:0;background:transparent;border-color:var(--line);margin:0 0 26px;padding-block:clamp(24px,3vw,44px)}
+#main .document .callout p{line-height:1.48}
+#main .document .callout .eyebrow{font-size:16px}
+#main .document #rover.callout{padding-bottom:8px}
+#main .document .callout h2{font-size:clamp(30px,2.9vw,50px)}
+body.contact #main .document{max-width:1030px}
+body.contact #main .intro{margin-bottom:34px}
+body.contact #main .document .callout{grid-template-columns:1fr 1fr}
+body.contact #main .document .row{padding-top:20px;border-top:1px solid var(--line)}
+body.lab #main .labTitle h1{font-size:clamp(42px,4.8vw,72px)}
+body.lab #main .bench h2{font-size:21px;letter-spacing:0;font-weight:560}
+body.lab #main .labTabs a{font-weight:505}
+@media(min-width:761px) and (max-width:1060px){
+ #main .chapterHead .ink-invite span{display:none}
+ #main .chapterHead .vignette{font-size:16px}
+ #main .chapterHead .intro p{font-size:17px}
+ #main .chapterHead .anchorlinks{gap:0 18px}
+}
+@media(max-width:760px){
+ .chapterHead{display:block;padding-bottom:20px}
+ #main .chapterHead .intro p{font-size:17px;line-height:1.45}
+ #main .chapterHead .anchorlinks{gap:0 18px}
+ #main .chapterHead .anchorlinks a{min-height:35px}
+ #main .chapterHead .ink-passage{margin-top:13px;max-width:480px}
+ #main .chapterHead .vignette{display:flex;gap:14px;width:calc(100% - 42px);font-size:16px;justify-content:flex-start}
+ #main .chapterHead .vignette span{width:min(32vw,140px)}
+ #main .chapterHead .ink-invite{inset:0 0 0 auto;justify-content:center}
+ #main .chapterHead .ink-invite span{display:none}
+ #main .document .listing{gap:17px}
+ #main .document .callout{gap:14px;margin-bottom:6px}
+ body.contact #main .document .callout{grid-template-columns:1fr}
+ #main .document .entry h3{font-size:21px}
+ #main .document .entry p,#main .document .references a{font-size:16px}
 }

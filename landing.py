@@ -7,14 +7,14 @@ from pathlib import Path
 from html import escape
 import json
 experiments={
- 'cooling':['Try magnetic cooling','/lab/#cooling'],
+ 'cooling':['Magnetic cooling model','/lab/#cooling'],
  'terrain':['Drive a concept rover','/lab/#terrain'],
  'sound':['Draw a sound','/lab/#sound'],
  'combine':['Mix two signals','/lab/#combine'],
- 'signal':['Try signal smoothing','/research/#signal'],
- 'detector':['Explore an imaging detector','/teaching/#detector'],
+ 'signal':['Smooth a signal','/research/#signal'],
+ 'detector':['Adjust the detector','/teaching/#detector'],
  'face':['Rotate the facial mesh','/particles/?mode=0'],
- 'brain':['Explore the cortical surface','/particles/?mode=1']}
+ 'brain':['Rotate the cortical surface','/particles/?mode=1']}
 def landing(works,icon,link,root,out):
     notes=json.loads((root/'content/destinations.json').read_text())
     assert set(notes)=={r['id']for r in works}
@@ -28,9 +28,9 @@ def landing(works,icon,link,root,out):
     return f'''{cover(icon)}{fieldbook(icon)}<div id="descent"><section id="horizon" class="etching" aria-label="Interactive ECG study">
 <div class="opening shell">
 <div class="identity">
-<p class="studyLabel">Signal lab</p>
-<h2>A heartbeat <br>on paper</h2>
-<p class="studyLede">At 72 beats a minute, how much data does one heartbeat need? Take this recorder apart, then follow the trace to my work on ECG compression.</p>
+<p class="studyLabel">Instrumentation</p>
+<h2>ECG recorder</h2>
+<p class="studyLede">The circuit picks up a small voltage and converts it into the trace on the display. Turn the model to see how the parts fit together.</p>
 <div class="choices">
 <a class="goRead" href="/lab/">Open the lab {icon('arrow')}</a>
 <button class="cinema" id="featureFilm" aria-pressed="false" hidden>{icon("play")}<span>Play film</span><b>24 s</b></button>
@@ -43,11 +43,11 @@ def landing(works,icon,link,root,out):
 </div>
 <div class="guide shell">
 <a id="dive" href="#pulse">{icon("down")} <span>Scroll to assemble</span></a>
-<div class="underModel"><a class="modelTitle" data-reader="0" href="/publications/ecg-compression/">The 2015 ECG paper</a>
+<div class="underModel"><a class="modelTitle" data-reader="0" href="/publications/ecg-compression/">ECG compression, 2015</a>
 <div class="controlSet" hidden>
 <button id="collapse" aria-label="Assemble recorder">Assemble</button>
 <input type="range" min="0" max="100" value="100" id="spread" aria-label="Separation of recorder parts">
-<button id="expand" aria-label="Explode recorder">Explode</button>
+<button id="expand" aria-label="Separate recorder parts">Separate</button>
 <button id="freeze" aria-label="Pause animation">{icon("pause")}</button>
 </div></div>
 </div><canvas id="lead" aria-hidden="true"></canvas>
@@ -75,8 +75,8 @@ def landing(works,icon,link,root,out):
 <label>Phase<output for="offset">31°</output><input id="offset" type="range" min="0" max="360" value="31"></label>
 <label>Spread<output for="fan">78°</output><input id="fan" type="range" min="2" max="220" value="78"></label>
 </div>
-<div class="inkTray" role="group" aria-label="Ink"><button data-ink="0" aria-label="Vermilion" aria-pressed="true"></button><button data-ink="1" aria-label="Prussian blue" aria-pressed="false"></button><button data-ink="2" aria-label="Carbon" aria-pressed="false"></button><button id="hear">{icon('soundwave')}Hear ratio</button></div>
-<p class="drawTip">Draw on the print to bend the lines along your stroke.</p>
+<div class="inkTray" role="group" aria-label="Ink"><button data-ink="0" aria-label="Vermilion" aria-pressed="true"></button><button data-ink="1" aria-label="Prussian blue" aria-pressed="false"></button><button data-ink="2" aria-label="Carbon" aria-pressed="false"></button><button id="hear">{icon('soundwave')}Hear both tones</button></div>
+<p class="drawTip">Drag across the drawing to bend the lines.</p>
 <div class="printCycle"><button id="studyBack" aria-label="Previous curve">{icon("left")}</button><span id="caption"></span><button id="studyNext" aria-label="Next curve">{icon("right")}</button></div><div class="press"><button id="savePlot">{icon("download")}Save SVG</button><button id="resetPlot">{icon("reset")}Reset</button></div>
 </div>
 </div></dialog>

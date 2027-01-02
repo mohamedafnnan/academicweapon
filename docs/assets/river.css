@@ -4,27 +4,24 @@
 .bookMark{scroll-margin-top:0;position:absolute;top:calc((100% - 100svh) * var(--page) / 3);pointer-events:none}
 #fieldbook:not(.bound) .bookMark{top:calc(25% * var(--page))}
 #fieldbook.bound .fold{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-.fold{background:radial-gradient(ellipse at 57% 41%,#fffcf3b8 0%,transparent 58%),linear-gradient(0deg,#e7dbb63d,transparent 23%,transparent 94%,#d5b77a10),var(--ivory)}
+.fold{background:var(--ivory)}
 .routeTop,.sutures,.sutures a,.skipFold,.marginLink,.grasp,.footsteps,.traceSwitch,.ledger,.ledger button{display:flex;align-items:center}
-.routeTop{justify-content:space-between;padding-top:clamp(13px,3vh,38px)}
-.sutures{gap:clamp(20px,4vw,76px);position:relative}
-.sutures a,.skipFold,.marginLink,.ledger button{min-height:44px;gap:10px;text-decoration:none;line-height:1.18}
-.sutures a,.skipFold{font:490 clamp(16px,1.3vw,22px)/1.1 var(--sans)}
+.routeTop{justify-content:space-between;padding-top:clamp(12px,2.5vh,30px);align-items:baseline}
+.sutures{gap:clamp(22px,2.6vw,50px);position:relative}
+.sutures a,.skipFold,.marginLink,.ledger button{min-height:44px;gap:9px;text-decoration:none;line-height:1.2}
+.sutures a,.skipFold,.ledger button{font:480 clamp(16px,1.3vw,22px)/1.2 var(--sans)}
 .sutures a{position:relative}
 .sutures a:hover,.sutures a[aria-current],.skipFold:hover,.marginLink{color:var(--russet)}
-.sutures i{width:10px;height:10px;transform:rotate(45deg);border:1px solid #916340}
-.sutures a[aria-current] i{background:var(--russet);border-color:var(--russet);outline:1px solid #ad6f42;outline-offset:3px}
-.sutures a:not(:last-child):after{content:'';position:absolute;left:calc(100% + 9px);width:clamp(2px,calc(4vw - 18px),58px);height:1px;background:#b2824d99}
+.sutures a:after{content:"";position:absolute;bottom:5px;inset-inline:0;height:1.5px;background:currentColor;scale:0 1;transform-origin:left;transition:scale .35s}
+.sutures a[aria-current]:after{scale:1}
 .spreads{position:relative;align-self:stretch}
 .leafScene{mix-blend-mode:multiply;display:grid;grid-template-columns:39% 61%;align-items:center;padding:48px 0;position:relative}
 .bound .leafScene{position:absolute;inset:0;padding:0;pointer-events:none}
 .bound .leafScene[aria-current]{pointer-events:auto}
 .entryText{position:relative;z-index:2}
-.entryText .annotation{display:inline-block;font:400 clamp(30px,3vw,60px)/1 var(--script);color:var(--russet);rotate:-4deg;margin-bottom:clamp(12px,1vw,18px)}
-#fieldbook .entryText h2{font:500 clamp(44px,min(5.6vw,10svh),112px)/1 var(--serif);letter-spacing:-.04em;max-width:12ch;margin-left:-.025em;color:var(--pine);text-wrap:balance}
-#fieldbook [data-site=workbench] h2{font-size:clamp(41px,min(4.7vw,8.5svh),90px);max-width:14ch}
-#fieldbook .entryText p{color:#28443b;font:425 clamp(18px,min(1.5vw,2.75vh),25px)/1.4 var(--sans);max-width:37ch;text-wrap:pretty;margin-top:clamp(12px,2vh,26px)}
-.working{margin:clamp(14px,3vh,36px) 0 10px;width:min(100%,425px)}
+#fieldbook .entryText h2{font:500 clamp(44px,min(5.3vw,10svh),96px)/1.03 var(--serif);letter-spacing:-.033em;max-width:15ch;margin-left:-.025em;color:var(--pine);text-wrap:balance}
+#fieldbook .entryText p{color:#28443b;font:425 clamp(18px,min(1.5vw,2.75vh),25px)/1.4 var(--sans);max-width:36ch;text-wrap:pretty;margin-top:clamp(12px,2vh,26px)}
+.working{margin:clamp(14px,2.7vh,30px) 0 8px;width:min(100%,425px)}
 .datum{font:450 16px/1.3 var(--sans);color:#5f4b35;min-height:21px;margin-top:6px;font-variant-numeric:tabular-nums}
 .marginLink{font:525 clamp(17px,1.35vw,23px)/1.2 var(--sans);width:fit-content}
 .marginLink:hover,.skipFold:hover{text-decoration:underline;text-underline-offset:5px}
@@ -38,15 +35,19 @@
 .movingInk text{font:400 21px var(--script);fill:#903714}
 .movingInk .numbered{font:500 10px var(--sans);fill:#1b3931;letter-spacing:0}
 .movingInk .leader{fill:none;stroke:#843414;stroke-width:1.15}
-.footsteps{justify-content:space-between;gap:1px}
-.footsteps button{display:grid;place-items:center;font:530 20px/1 var(--sans);height:44px;position:relative;isolation:isolate;flex:1;color:var(--pine)}
-.footsteps button:not(#perform)::before{content:"";position:absolute;width:84%;max-width:34px;aspect-ratio:1;border:1px solid #9b8e6c;border-radius:53% 47% 50% 47%;z-index:-1;rotate:-8deg}
-.footsteps button[aria-pressed=true]{color:var(--ivory)}
-.footsteps button[aria-pressed=true]:before{background:var(--pine);border-color:var(--pine)}
-.footsteps :is(button:nth-child(6),button:nth-child(8)){margin-left:2.5%}
-.footsteps button.isBeat::before{outline:2px solid #aa3920;outline-offset:2px}
-.footsteps #perform{color:var(--russet);margin-right:2%}
-.footsteps #perform svg{width:24px;height:24px;fill:currentColor}
+/* Four counts, two counts, two counts. The gaps stay when the accents move. */
+.footsteps{gap:3px}
+.footsteps button{display:grid;place-items:center;font:500 21px/1.1 var(--serif);height:46px;position:relative;isolation:isolate;flex:1;color:var(--pine)}
+.footsteps .footfall{padding-top:4px}
+.footsteps .footfall:before{content:"";position:absolute;inset:3px 0;border-block:1px solid #baaf91;z-index:-1;transition:background .2s}
+.footsteps .footfall:hover:before{background:#eae2ca}
+.footsteps .footfall[aria-pressed=true]{color:var(--ivory)}
+.footsteps .footfall[aria-pressed=true]:before{background:var(--pine);border-color:var(--pine)}
+.footsteps :is(button:nth-child(6),button:nth-child(8)){margin-left:3%}
+.footsteps .footfall.isBeat:after{content:"";position:absolute;bottom:calc(100% + 2px);width:7px;height:7px;background:var(--russet);border-radius:50%;animation:strike .24s ease-out}
+@keyframes strike{from{translate:0 -6px}}
+.footsteps #perform{color:var(--russet);margin-right:2%;justify-items:start}
+.footsteps #perform svg{width:25px;height:25px;fill:currentColor}
 .traceSwitch{gap:22px}
 .traceSwitch button{font:525 19px/1 var(--sans);height:44px;padding:0 3px}
 .traceSwitch button[aria-pressed=true]{color:var(--russet);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
@@ -56,14 +57,16 @@
 .shore{height:clamp(126px,18vh,245px);position:relative}
 .backwater{position:absolute;bottom:0;inset-inline:0;width:100%;height:auto;max-height:130%;mix-blend-mode:multiply;pointer-events:none}
 .ledger{position:absolute;bottom:clamp(12px,2.6vh,38px);left:0;right:0;justify-content:center;gap:clamp(12px,2.3vw,40px)}
-.ledger button{border:1px solid #a69976;border-radius:50%;width:44px;height:44px;justify-content:center;background:var(--ivory)}
-.ledger button:hover{background:var(--pine);color:var(--ivory)}
-.ledger .icon{width:23px;height:23px}
-.legendText{font:500 clamp(16px,1.32vw,23px)/1.2 var(--sans);min-width:15ch;text-align:center}
+.ledger button{min-width:90px;color:var(--pine);padding-inline:5px;justify-content:center;gap:9px}
+.ledger button:hover{color:var(--russet)}
+.ledger button .icon{width:1.1em;height:1.1em;transition:translate .24s}
+#upstream:hover svg{translate:-4px}
+#downstream:hover svg{translate:4px}
+.ledger button+button{position:relative}
+.ledger button+button:before{content:"";position:absolute;height:16px;left:-1.3vw;width:1px;background:var(--rule)}
 @media(min-width:761px) and (max-height:710px){
  .routeTop{padding-top:10px}
  .shore{height:78px}
- .entryText .annotation{font-size:29px;margin-bottom:7px}
  #fieldbook .entryText h2,#fieldbook [data-site=workbench] h2{font-size:min(7.5vh,5vw)}
  #fieldbook .entryText p{font-size:17px;margin-top:10px}
  .working{margin:9px 0 0}
@@ -72,14 +75,12 @@
  .scenePlate{max-width:min(106%,100vh)}
 }
 @media(max-width:760px),(orientation:portrait) and (max-width:950px){
- .routeTop{justify-content:center;padding-top:10px}
- .sutures{gap:4vw;width:100%;justify-content:space-between}
- .sutures a{font-size:clamp(14px,3.8vw,19px);flex-direction:column;gap:8px;justify-content:center}
- .sutures i{width:7px;height:7px}
- .sutures a:not(:last-child):after,.skipFold{display:none}
+ .routeTop{padding-top:6px}
+ .sutures{gap:clamp(10px,3.6vw,26px)}
+ .sutures a,.skipFold{font-size:clamp(14px,3.8vw,18px);gap:4px}
+ .skipFold .icon{width:1em}
  .leafScene{grid-template-columns:1fr;align-content:center;justify-items:center;text-align:center;grid-template-rows:auto auto;row-gap:1vh}
  .entryText{width:100%}
- .entryText .annotation{display:none}
  #fieldbook .entryText h2,#fieldbook [data-site=workbench] h2{font-size:clamp(31px,min(9.6vw,5.8svh),62px);max-width:100%;margin:0 auto}
  #fieldbook [data-site=workbench] h2{font-size:clamp(27px,min(8vw,5.4svh),55px)}
  #fieldbook .entryText p{font-size:clamp(16px,min(4.25vw,2.45vh),22px);line-height:1.36;margin:9px auto 0;max-width:41ch;text-wrap:balance}
@@ -92,8 +93,8 @@
  .shore{height:clamp(66px,11vh,120px)}
  .backwater{height:100%;width:100%;max-width:none}
  .ledger{bottom:4px;gap:9px}
- .ledger button{width:40px;height:40px;min-height:40px}
- .legendText{font-size:15px}
+ .ledger button{font-size:15px;height:40px;min-height:40px;gap:6px}
+ .ledger button+button:before{left:-5px}
 }
 @media(max-height:705px) and (max-width:760px){
  .routeTop{padding-top:2px}
@@ -109,7 +110,11 @@
 }
 #fieldbook :focus-visible,.cover :focus-visible{outline-color:#963d19}
 #fieldbook .bookMark,#horizon:target{scroll-margin-top:0}
-#fieldbook .entryText h2{line-height:.98}
+@media(max-width:365px){
+ .skipFold{display:none}
+ .sutures{width:100%;justify-content:space-between}
+ .footsteps button{font-size:18px}
+}
 @media (orientation:landscape) and (max-width:950px) and (max-height:545px){
  #fieldbook.bound .fold{height:100svh;min-height:360px}
  #fieldbook .leafScene{display:grid;grid-template-columns:49% 49%;gap:2%;grid-template-rows:1fr;text-align:left}
@@ -121,21 +126,15 @@
  #fieldbook .datum{font-size:14px;min-height:16px}
  #fieldbook .grasp{font-size:15px;min-height:30px}
  #fieldbook .sutures{width:70%}
- #fieldbook .entryText .annotation{display:none}
  #fieldbook .routeTop{padding-top:0}
  #fieldbook .scenePlate{max-width:99svh}
  #fieldbook .shore{height:54px}
 }
 
 /* The cover doubles as an illustrated index. */
-.byline h1{position:relative;width:fit-content}
-.signatureLine{position:absolute;top:85%;left:.02em;width:98%;height:auto;overflow:visible;fill:none;stroke:#b34923;stroke-width:1.85;stroke-linecap:round;pointer-events:none}
-.signatureLine path{stroke-dasharray:1;animation:inscribe 1.3s .33s ease-out backwards}
-.signatureLine path+path{stroke-width:1;animation-delay:1.2s}
-@keyframes inscribe{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.goByBoat{display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;min-height:46px;line-height:1;color:var(--russet);text-decoration:none;position:relative;text-align:center}
-.goByBoat svg{width:clamp(52px,4.5vw,83px);overflow:visible}
-.goByBoat span{font:400 clamp(22px,1.82vw,34px)/1 var(--script);rotate:-3deg}
+.goByBoat{display:flex;align-items:center;white-space:nowrap;min-height:44px;gap:11px;color:var(--russet);text-decoration:none;position:relative}
+.goByBoat svg{width:clamp(49px,4vw,78px);overflow:visible}
+.goByBoat span{font:490 clamp(16px,1.24vw,22px)/1.25 var(--sans)}
 .goByBoat:hover span,.goByBoat:focus-visible span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .boatBody{animation:anchor 3.5s ease-in-out alternate infinite;transform-origin:50% 70%}
 @keyframes anchor{from{transform:translate(-4px,1px) rotate(1deg)}to{transform:translate(5px,-3px) rotate(-2deg)}}
@@ -146,42 +145,17 @@
 .frontArt .inkPoint[data-place="4"]{height:20%}
 .frontArt:has(.inkPoint:focus-visible){outline:none}
 .frontArt .inkPoint:focus-visible{outline:2px solid #7b260b;outline-offset:4px}
-.frontArt .inkPoint:after{content:"";position:absolute;top:50%;left:50%;width:clamp(8px,.87vw,17px);aspect-ratio:1;border-radius:50%;background:#ffeb92;box-shadow:inset 0 0 0 2px #a9541f,0 0 0 1.5px #ffffce;transform:translate(-50%,-50%);opacity:0;transition:opacity .25s}
-.frontArt:hover .inkPoint:after,.frontArt:focus-within .inkPoint:after{opacity:.84}
-.frontArt .inkPoint:hover:after{opacity:0}
-.frontArt .loupe{position:absolute;pointer-events:none;z-index:2;display:grid;place-items:center;left:var(--x);top:var(--y);width:31%;aspect-ratio:1;translate:-50% -50%;visibility:hidden}
-.loupe .platelet{display:block;background:url(objects.webp) no-repeat;background-size:300% 200%;width:72%;height:72%;border-radius:50%;mix-blend-mode:multiply;filter:brightness(1.072);position:relative}
-.loupe .platelet::before{content:'';position:absolute;inset:-8%;border-radius:50%;border:1px dashed #a6844d}
-.frontArt .loupe svg{overflow:visible;pointer-events:none}
-.frontArt .loupe .medallion{border-radius:50%;position:absolute;width:90%;height:90%;background:#fcf6ea url(paper.png);border:1.35px solid #9f6726}
-.loupe.inView{visibility:visible}
-.loupe.inView .wheelRim{animation:whirl .78s cubic-bezier(.19,.78,.22,1)}
-@keyframes whirl{from{rotate:-52deg}}
-.interest.chosen .keepsake{translate:0 -5px;rotate:-4deg}
+.frontArt .loupe{pointer-events:none;visibility:hidden;overflow:visible}
+.frontArt .loupe.inView{visibility:visible}
+.frontArt .loupe path{stroke-dasharray:1}
+.interest.chosen .keepsake{translate:0 -5px}
 .interest.chosen>span+span{color:var(--russet);text-decoration:underline;text-underline-offset:5px}
-.cover .thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
 .flourish .rippleLine{stroke-dasharray:19 4 1 8;animation:ripples 4s linear infinite}
 @keyframes ripples{to{stroke-dashoffset:64}}
-@media(min-width:761px) and (max-width:1080px){
- .byline .frontActions{gap:16px}
- .byline .mainAction{padding:10px 12px;gap:7px}
- .goByBoat span{font-size:21px}
-}
-@media(min-width:761px) and (max-width:880px){
- .goByBoat span{font-size:18px}
- .byline .frontActions{gap:12px}
- .byline .mainAction,.byline .paperAction{font-size:14px}
-}
 @media(max-width:760px){
- .goByBoat{order:3;margin:4px 0 -6px;gap:8px;flex-direction:row}
- .goByBoat span{font-size:25px}
- .goByBoat svg{width:55px}
- .frontArt{margin-top:8px}
- .cover .thread{display:none}
- .frontArt .loupe{width:34%}
-}
-@media(hover:none){
- .frontArt .inkPoint:after{opacity:.74;scale:.77}
+ .goByBoat{gap:6px}
+ .goByBoat svg{width:41px}
+ .goByBoat span{font-size:15px}
 }
 .movingInk .touchLens{fill:transparent;pointer-events:all;cursor:ew-resize;touch-action:pan-y;stroke:transparent;stroke-width:1.7;transition:stroke .2s}
 .movingInk .touchLens:hover,.movingInk .touchLens:active{stroke:var(--russet)}
